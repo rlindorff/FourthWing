@@ -1,6 +1,6 @@
 # Basgiath: A First Year
 
-A choose-your-path story game set in the world of the Empyrean series, made as a gift. Chapters 1 to 3 are playable.
+A choose-your-path story game set in the world of the Empyrean series, made as a gift. All eight chapters are playable, with three endings.
 
 Play it at https://rlindorff.github.io/FourthWing/
 

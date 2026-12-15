@@ -189,6 +189,82 @@ function fig(L,pose,x,y,sc){
   :`${shadow}${longP}${pony}${cape}${legs}${torso}${det}${arms}${hands}${braid}<rect x="-2.5" y="-87" width="5" height="8" fill="${s}"/><circle cx="0" cy="-92" r="9" fill="${s}"/>${cap}${crown}${streak}`;
  return `<g transform="translate(${x} ${y}) scale(${k})">${body}</g>`;
 }
+/* ---------------- dragons & signets ---------------- */
+const DRAGONS={
+ courage:{name:'Caillith',kind:'red swordtail',col:'#a8322a',pr:'She',obj:'her',pos:'her',
+  intro:'She is the red of old embers, with a tail that ends in a blade as long as you are tall, and scars across her chest from battles fought before you were born. She does not look gentle. She looks like she has never once in her life been told no.',
+  first:'You walked toward us when every sensible one of you walked away. I have been watching you since the parapet. You are very small. You do not seem to have noticed.',
+  reply:{bold:'A sound rolls through your head that might be laughter. *Good,* she says. *Insolence. I can work with insolence.*',respect:'She studies your bowed head for a long moment. *Hm. You know what you are standing in front of. That is rarer than courage, and you have both.*',why:'*Because you run toward the knife,* she says, as if it is obvious. *The others always run away. I am tired of riders who run away.*'}},
+ cunning:{name:'Sileas',kind:'green daggertail',col:'#3f6b47',pr:'She',obj:'her',pos:'her',
+  intro:'She is green like deep water, long and narrow, with a daggered tail she holds very still, the way a cat holds still before it moves. Her eyes are not on your face. They are on your hands, your feet, the way you are breathing. She is reading you.',
+  first:'You have spent this whole year watching. Counting. Noticing. Since the parapet, little one. It is very irritating. I want it for myself.',
+  reply:{bold:'*Put up with you?* Her voice is dry as old paper. *Oh, I intend to do far more than that. I intend to make you useful.*',respect:'*Wise,* she says. *Most of them talk. You listened. We will get on.*',why:'*Because you asked why,* she says. *Do you know how few of them ever do? We are going to ask a great many whys, you and I. Some of them will be dangerous.*'}},
+ heart:{name:'Lirien',kind:'blue morningstartail',col:'#3c5a86',pr:'He',obj:'him',pos:'his',
+  intro:'He is the deep blue of a winter evening, old and enormous, with a spiked tail resting in the grass and a gaze so steady it makes your throat tight. There is something in the way he looks at you that you have not felt since you left home.',
+  first:'You would not leave them. Your squad, the frightened ones, anyone who fell behind. You keep picking people up. I have watched you do it all year. Someone should pick you up, for once.',
+  reply:{bold:'His amusement rumbles through you like distant thunder. *I have put up with far worse,* he says. *Though not, I think, for a very long time.*',respect:'He lowers his great head until his brow almost touches yours. *You honor me,* he says. *Let us see if I can return it.*',why:'*Because you would have walked into this valley for any one of them,* he says. *And because no one has yet walked into anything for you. I mean to be the first.*'}},
+ grit:{name:'Dúras',kind:'brown clubtail',col:'#6b4a2e',pr:'He',obj:'him',pos:'his',
+  intro:'He is brown as a mountain, broad and heavy and scarred, with a clubbed tail that could flatten a house. He does not move when he looks at you. He looks like something that has stood in the same place through a hundred winters and intends to stand through a hundred more.',
+  first:'You keep getting up. On the wall. On the mat. On the rock. You fall, and then you get up. I like that. I do it too.',
+  reply:{bold:'*Yes,* he says simply. *I will.* It is the most solid thing anyone has ever said to you.',respect:'He looks at you for a long time. *Good,* he says at last. *Words are cheap. You did not waste any.*',why:'*Because you do not stop,* he says. *Neither do I. We will be very hard to kill, you and I.*'}}
+};
+const SIGNETS={
+ courage:{name:'Bulwark',
+  manifest:'It happens on the mat. A sparring partner’s staff comes down at your head, too fast to block, and something leaps out of you: a wall of shimmering air, hard as glass. The staff shatters against it. Everyone in the room stops.',
+  meaning:'You can raise walls out of nothing: shields of force, hard as steel, for as long as your strength lasts. A defender’s power. A protector’s.',
+  practice:'You raise shields against the wind until you can hold one for a full minute, then two.',
+  fightHint:'Throw up a wall and let him break himself on it.',
+  fightWin:'He swings with everything he has, and you raise a wall of force in front of you, and his fist hits it like a hammer hitting an anvil. You hear the bones in his hand go.',
+  battle:'When a wyvern dives at you, you throw up a wall of shimmering force, and it hits like a bird hitting glass.',
+  saveHint:'Throw a wall between them.',
+  saveWin:'You throw a wall of force between Callum and the dark figure, and the pull snaps like a cut rope. The figure staggers back, and Callum’s dragon is on it before it can recover.',
+  bossHint:'Raise a wall inside your own chest, against the pull, and push.',
+  bossWin:'You raise a wall, not around you, but inside you, between your heart and his hand, and you push it outward with everything you have.'},
+ cunning:{name:'Truthsense',
+  manifest:'It happens in Battle Brief. Professor Devera says that losses on the eastern border are “within expected levels,” and the words land in your ears sour and wrong, like a note played off-key. You look up. She is lying. You don’t know how you know. You just do.',
+  meaning:'You can hear lies. Not thoughts, never thoughts, which would get you executed, but the false notes in what people say. It is rare. It is dangerous. People in power do not like it at all.',
+  practice:'You sit in the dining hall and listen, and count the lies. There are far more than you expected.',
+  fightHint:'Read every lie his body tells before he tells it.',
+  fightWin:'Every feint he throws rings false before he throws it. You are never where he’s aiming. He starts to panic, and panic is a lie too.',
+  battle:'Through the chaos, your signet catches every false note: the wyvern’s feint, the trick in the smoke. You are never where they expect.',
+  saveHint:'Find the lie in its stance and shout it.',
+  saveWin:'You hear it, even from the air: the dark figure’s calm is a lie. It’s straining. It’s weak on the left. You shout it, and Callum, half-dead, swings left, and the figure screams and lets go.',
+  bossHint:'Listen to him. Find the lie at the center of his power.',
+  bossWin:'You listen. And under his pleasant voice, under the pull, you hear it: the lie at the center of him. He is not strong. He is starving. You tell him so, out loud, and something in him falters.'},
+ heart:{name:'Mending',
+  manifest:'It happens at breakfast. Odessa slices her palm open on a whetstone, and before you can think, your hand is on hers, and warmth pours out of you, and when you lift your hand away the cut is gone. Just gone. Odessa stares at you with her mouth open.',
+  meaning:'You can heal. Menders are the rarest riders in the Quadrant. Every wing wants one. Every commander will want you.',
+  practice:'You heal the scrapes on your own hands, then a sparrow with a broken wing that you find under the cliff. It flies away. You cry a little.',
+  fightHint:'Heal every blow as fast as he lands it, and outlast him.',
+  fightWin:'Every blow he lands, you heal. Broken knuckles, split lip, cracked rib: gone, as fast as he can give them to you. He hits you and hits you and you keep standing, and you watch it dawn on him that he cannot win.',
+  battle:'You heal as you fight: a torn wing, a rider’s burned arm, your own cuts, closing as fast as they open.',
+  saveHint:'Get your hands on him and pour your life into his.',
+  saveWin:'You reach him and put your hands on his chest and pour yourself into him, everything, faster than the dark figure can drain it out. For a moment it’s a tug of war over Callum’s life. Then the figure snarls and lets go, and the life floods back into him under your palms.',
+  bossHint:'Mend yourself faster than he can drain you.',
+  bossWin:'He pulls, and you mend. He pulls harder, and you mend faster, and you hold, and hold, until his own power starts running backward into him like water into a cracked dam.'},
+ grit:{name:'Stonecalling',
+  manifest:'It happens on the training field. You fall hard and slam your hand down on the flagstones, and the stone answers. A crack runs out from your palm, ten feet long, and a slab of rock rises out of the ground like something waking up.',
+  meaning:'Stone listens to you. You can split it, raise it, shape it. It is slow, heavy, stubborn power. It suits you.',
+  practice:'You raise little walls of rock on the cliff top and knock them down again, until it looks like a mason’s yard.',
+  fightHint:'Crack the floor under his feet.',
+  fightWin:'He charges, and you slam your palm down, and the stone floor under the mat splits and heaves and pitches him sideways. He goes down hard, and before he can rise, the stone closes around his ankle like a fist.',
+  battle:'You tear walls of stone up out of the ground, and the wyverns break themselves against them.',
+  saveHint:'Tear the ground open under the dark figure.',
+  saveWin:'You slam your palm against the wall and the earth in the yard splits open under the dark figure’s feet. It drops, waist deep, into stone that closes around it, and its hand comes off Callum’s chest.',
+  bossHint:'Bring the riverbank down on him.',
+  bossWin:'You put both hands flat on the rock and call, and the whole riverbank answers. The rock he’s standing on splits in two, and the cliff above it comes down in a roar of stone.'}
+};
+const ORDER4=['courage','cunning','heart','grit'];
+function topStat(s,prefer){let best=null;for(const k of ORDER4){if(best===null||s.st[k]>s.st[best]||(s.st[k]===s.st[best]&&k===prefer))best=k}return best}
+function pickDragon(s){return topStat(s,s.f.tApproach)}
+function dragonOf(s){return DRAGONS[s.f.dragon||pickDragon(s)]}
+function pickSignet(s){return topStat(s,s.f.dragon)}
+function signetOf(s){return SIGNETS[s.f.signet||pickSignet(s)]}
+function squadStrength(s){return 2+(s.f.odessaOut?0:1)+(s.f.brixHurt?0:1)}
+function squadNames(){return 'Odessa, Brix and Sorrel'}
+function squadFlying(s){const a=[];if(!s.f.odessaOut)a.push('Odessa on Tamhra');if(!s.f.brixHurt)a.push('Brix on Garrow');a.push(`Sorrel on her ${s.f.sorrelAlly?'green':'red'}`);return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]}
+const dcol=()=>{try{return (DRAGONS[st.f.dragon]||{col:'#2e3a3a'}).col}catch(e){return '#2e3a3a'}};
+function dog(x,y,s,c,c2,patch){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="1" rx="16" ry="2.5" fill="#000" opacity=".25"/><g stroke="${c}" stroke-width="3.6" stroke-linecap="round"><path d="M-10 -8 V0 M-5 -8 V0 M6 -8 V0 M11 -8 V0"/><path d="M-14 -16 L-17 -22"/></g><rect x="-15" y="-19" width="30" height="13" rx="6" fill="${c}"/>${patch?`<ellipse cx="-3" cy="-16" rx="9" ry="4" fill="${patch}"/>`:''}<path d="M12 -16 C12 -24 20 -27 26 -24 C30 -21 31 -16 29 -13 L16 -11Z" fill="${c}"/><path d="M19 -14 C24 -14 30 -13 29 -8 C25 -5 20 -7 18 -10Z" fill="${c2}"/><path d="M15 -24 L16 -30 L21 -25Z" fill="${patch||c2}"/><circle cx="24" cy="-19" r="1.3" fill="#111"/><path d="M21 -21.5 L27 -21" stroke="${c2}" stroke-width="1.6"/><circle cx="30" cy="-15" r="1.4" fill="#111"/></g>`}
 const ART={
 tower:L=>`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky('g1','#5a6a72','#c9a38f')}
 ${peaks('#7d8a91',230,'L80 150 L170 200 L260 120 L360 190 L470 110 L560 180 L680 120 L800 170')}
@@ -250,7 +326,60 @@ create:L=>`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky
 ${peaks('#4b5a5f',230,'L80 150 L170 200 L260 120 L360 190 L470 110 L560 180 L680 120 L800 170')}
 <path fill="#23302f" d="M600 320 L600 170 L640 170 L640 120 L660 100 L680 120 L680 170 L740 170 L740 320Z"/>
 <rect width="800" height="320" fill="#0b1212" opacity=".35"/><ellipse cx="400" cy="330" rx="240" ry="70" fill="#0b1212" opacity=".55"/>
-<g transform="translate(250 8) scale(1.5)">${portraitG(L)}</g></svg>`
+<g transform="translate(250 8) scale(1.5)">${portraitG(L)}</g></svg>`,
+field:L=>`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky('g8','#9fb4bd','#e7d6b8')}
+${peaks('#8a9a96',200,'L90 110 L200 160 L320 80 L450 150 L580 90 L700 140 L800 100')}
+${peaks('#66806a',235,'L120 190 L260 215 L400 180 L540 210 L680 185 L800 205')}
+<path fill="#5b7a4a" d="M0 320 L0 240 C200 225 600 225 800 240 L800 320Z"/><path fill="#4f6d40" d="M0 320 L0 275 C250 262 550 262 800 275 L800 320Z"/>
+<path d="M0 262 C200 252 420 268 800 256" stroke="#9cc3cf" stroke-width="5" fill="none" opacity=".7"/>
+${[[120,250,46,'#7d827f'],[560,246,60,'#8a8e8a'],[700,262,40,'#73786f']].map(([x,y,r,c])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.55}" fill="${c}"/><ellipse cx="${x-r*.2}" cy="${y-r*.18}" rx="${r*.6}" ry="${r*.25}" fill="#fff" opacity=".12"/>`).join('')}
+${[[200,236,'#8a2b22'],[470,240,'#3f6b47'],[640,226,'#6b4a2e']].map(([x,y,c])=>`<g fill="${c}"><ellipse cx="${x}" cy="${y}" rx="34" ry="13"/><path d="M${x+24} ${y-4} C${x+40} ${y-30} ${x+52} ${y-34} ${x+62} ${y-30} C${x+56} ${y-24} ${x+46} ${y-18} ${x+36} ${y+2}Z"/><path d="M${x-30} ${y+2} C${x-50} ${y+8} ${x-64} ${y+6} ${x-72} ${y}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${x-12} ${y-8} C${x-4} ${y-30} ${x+14} ${y-34} ${x+20} ${y-10}Z" opacity=".85"/></g>`).join('')}
+<g class="glide">${dragon(560,80,.5,'#3c5a86')}</g>${dragon(250,60,.3,'#6b4a2e')}
+${fig(L,'back',330,300,1.15)}</svg>`,
+bond:L=>{const c=dcol(),d=dk(c,.6);return `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky('g9','#b7c3c2','#e9d3ae')}
+${peaks('#8d9b97',220,'L120 140 L260 190 L380 110 L520 170 L660 120 L800 160')}
+<path fill="#5b7a4a" d="M0 320 L0 260 C300 248 600 250 800 262 L800 320Z"/>
+<path fill="${c}" d="M800 320 L800 110 C720 100 650 125 610 165 C585 200 600 260 640 320Z"/>
+<g fill="${d}">${[0,1,2,3,4].map(i=>`<path d="M${640+i*32} ${120-i*3} l10 -22 l10 20z"/>`).join('')}</g>
+<path fill="${c}" d="M615 168 C585 118 525 98 462 106 C420 112 388 128 366 150 C378 166 402 174 432 174 C472 178 502 192 524 208 C562 228 602 218 628 200Z"/>
+<path fill="${d}" d="M366 150 C398 174 452 182 524 208 C482 214 430 204 392 184Z"/>
+<path fill="${d}" d="M560 116 C592 76 634 56 690 50 C646 72 618 98 592 130Z"/><path fill="${d}" d="M592 132 C634 110 676 104 716 110 C676 120 646 130 614 152Z"/>
+<path d="M380 140 C420 118 470 108 520 110" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+<ellipse cx="520" cy="140" rx="15" ry="9" fill="#f2c14e"/><ellipse cx="520" cy="140" rx="3" ry="8" fill="#1a1208"/>
+<ellipse cx="392" cy="150" rx="5" ry="3" fill="${d}"/>
+${fig(L,'stand',250,304,1.3)}</svg>`},
+sky:L=>`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky('g10','#6f93b3','#e8d9bf')}
+${[[120,90,70],[600,60,90],[420,250,120],[760,200,80]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.32}" fill="#fff" opacity=".55"/><ellipse cx="${x+r*.3}" cy="${y-r*.12}" rx="${r*.6}" ry="${r*.25}" fill="#fff" opacity=".5"/>`).join('')}
+${peaks('#7f8f9c',320,'L120 270 L260 300 L400 255 L560 295 L700 265 L800 290')}
+<g class="glide">${dragon(300,170,1.5,dcol())}<g transform="translate(372 160)"><circle cx="0" cy="-8" r="5" fill="${HAIR(L.hair).c}"/><rect x="-4" y="-4" width="8" height="10" rx="3" fill="${OUTC[L.outfit]||'#1e1f22'}"/></g></g>
+${dragon(620,110,.45,'#6b4a2e')}</svg>`,
+outpost:L=>`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky('g11','#3d4660','#d88a5e')}
+<circle cx="640" cy="200" r="40" fill="#f2b06a" opacity=".8"/>
+${peaks('#4a4f63',230,'L100 170 L220 200 L360 150 L500 190 L640 160 L800 185')}
+<path d="M0 270 C200 262 400 280 800 266" stroke="#c98a5e" stroke-width="6" fill="none" opacity=".6"/>
+<path fill="#262833" d="M0 320 L0 250 C160 240 300 236 460 250 C560 258 700 262 800 270 L800 320Z"/>
+<path fill="#30323d" d="M470 250 L470 120 L486 108 L502 120 L502 250Z M440 250 L440 196 L540 196 L540 250Z"/>
+<g fill="#30323d">${[0,1,2,3,4,5].map(i=>`<rect x="${440+i*18}" y="188" width="10" height="10"/>`).join('')}</g>
+<rect x="482" y="140" width="6" height="10" fill="#f2c14e"/><rect x="460" y="212" width="6" height="8" fill="#f2c14e"/><rect x="514" y="212" width="6" height="8" fill="#f2c14e"/>
+<g fill="#30323d">${[[200,262],[230,258],[262,262],[600,266],[630,262]].map(([x,y])=>`<path d="M${x} ${y} l10 -10 l10 10 v8 h-20z"/>`).join('')}</g>
+${fig(L,'back',300,300,1.1)}</svg>`,
+battle:L=>`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky('g12','#1a0f14','#6e2418')}
+<g fill="#ff9a3c" opacity=".9">${Array.from({length:30},(_,i)=>`<circle cx="${(i*97)%800}" cy="${120+(i*53)%170}" r="${i%4?1.4:2.4}"/>`).join('')}</g>
+${peaks('#2a1416',250,'L120 190 L250 220 L380 170 L520 215 L660 180 L800 205')}
+<path fill="#140a0c" d="M0 320 L0 260 C200 250 600 250 800 262 L800 320Z"/>
+<path fill="#1d1012" d="M520 262 L520 150 L536 138 L552 150 L552 262Z M490 262 L490 210 L600 210 L600 262Z"/>
+<path fill="#ff7a2a" d="M560 214 C570 170 590 190 586 150 C606 180 616 160 612 130 C640 170 630 210 600 214Z" opacity=".85"/><path fill="#ffd27a" d="M576 214 C584 190 596 196 596 172 C608 192 612 186 610 170 C624 196 616 214 600 214Z"/>
+${[[150,70,.35],[260,110,.28],[700,60,.32],[640,130,.25],[80,140,.22]].map(([x,y,s])=>dragon(x,y,s,'#0b0607')).join('')}
+<g class="glide">${dragon(340,150,.95,dcol())}</g>
+${fig(L,'balance',300,304,.9)}</svg>`,
+dawn:L=>{const dogs=(st.at==='c8_epi')&&(st.rel.ezra>=2||st.f.reconciled);return `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">${sky('g13','#7f8fb5','#f6c99a')}
+<circle cx="560" cy="230" r="60" fill="#ffe2a8"/><circle cx="560" cy="230" r="100" fill="#ffe2a8" opacity=".2"/>
+${peaks('#8b7f98',250,'L110 180 L240 215 L370 160 L500 205 L640 170 L800 200')}
+${peaks('#5e5670',275,'L130 240 L270 262 L420 230 L560 258 L700 238 L800 252')}
+<path fill="#3b3646" d="M0 320 L0 282 C260 272 540 272 800 284 L800 320Z"/>
+<g fill="${dcol()}"><ellipse cx="560" cy="282" rx="80" ry="22"/><path d="M620 276 C650 240 680 226 700 230 C690 240 676 254 660 286Z"/><path d="M500 280 C470 290 430 292 400 284" stroke="${dcol()}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M520 266 C540 220 590 214 610 262Z" opacity=".85"/></g>
+${fig(L,'stand',330,306,1.15)}
+${dogs?dog(352,306,1.35,'#d8bd86','#efe0b8')+dog(416,306,1.25,'#9a7d66','#d9cbb8','#5c2e22'):''}</svg>`}
 };
 
 /* ---------------- story ---------------- */
@@ -259,7 +388,7 @@ const SNAME={courage:'Courage',cunning:'Cunning',heart:'Heart',grit:'Grit'};
 const SDESC={courage:'Running toward the danger',cunning:'Seeing the angle no one else does',heart:'The people who would bleed for you',grit:'Getting back up, every time'};
 const PEOPLE={odessa:'Odessa Marlow',brix:'Brix Halloway',sorrel:'Sorrel Vance',callum:'Callum Reyne',ezra:'Ezra Hale'};
 const PDESC={odessa:'first-year, your bunkmate',brix:'first-year, afraid of heights',sorrel:'first-year, rider family',callum:'third-year, your squad leader',ezra:'second-year, Claw Section'};
-const CHAP=['','Chapter 1: Conscription Day','Chapter 2: The Quadrant','Chapter 3: The Gauntlet'];
+const CHAP=['','Chapter 1: Conscription Day','Chapter 2: The Quadrant','Chapter 3: The Gauntlet','Chapter 4: The Threshing','Chapter 5: The Signet','Chapter 6: Winter and War Games','Chapter 7: Draithe','Chapter 8: The Last Night'];
 const relWord=v=>v<=-2?'Can’t stand you':v<0?'Wary of you':v===0?'Barely knows you':v===1?'Likes you':v<=3?'Trusts you':'Would follow you anywhere';
 
 const S={
@@ -956,7 +1085,7 @@ c3_ezra2:{ch:3,art:'gauntlet',t:s=>s.f.distant?`He nods, like he expected that. 
 He walks you back anyway, a careful arm’s length away, while Charlie weaves between your feet like he hasn’t heard about the new rules.`:`${s.f.kiss?'Behind you, there’s a long silence, then the sound of Ezra Hale walking directly into a rock. Charlie barks at it on his behalf.\n\nWhen he catches up, his ears are red to the tips. He doesn’t say anything for a whole minute. Then, very quietly: “Okay. *Okay.*”':s.f.tease?'“Worried?” He scoffs. “Me? A second-year rider? Bonded to a clubtail? Absolutely not.”\n\nArchie looks up at him. Ezra looks back down at Archie.\n\n“Fine,” he says. “Terrified. Happy?”\n\nYou are, actually. Very.':'Charlie rolls onto his back. Archie permits a single ear scratch, then two, then leans his whole weight against your shin.\n\nWhen you finally stand up, Ezra is grinning at you, crooked and helpless. “You know,” he says, “I think that’s the order I’d have picked too.”'}
 
 He reaches over and picks a bit of Gauntlet grit out of your hair, very carefully, like it matters. You walk the rest of the way back together, the dogs weaving between your feet.`,c:[{t:'Find your squad.',go:'c3_night'}]},
-c3_night:{ch:3,art:'valley',type:'end',next:null,t:s=>`${s.f.odessaFailed?'There’s no celebration that night. Odessa sits on her bunk with her knees pulled up and won’t talk to anyone. Cadets who fail the Gauntlet are allowed one retry, alone, in three days. If she fails that, she won’t stand in the Threshing field at all.\n\nWhen you try to say something, she rolls over to face the wall.':s.f.brixHurt?'The squad goes up to the roof that night, but nobody really feels like celebrating. Odessa saves a cup of something terrible for Brix, “for when he’s back,” and nobody says what everyone is thinking: when he’s back, the Threshing will be over.':'That night, the whole squad sneaks onto the roof with a bottle of something terrible that Odessa smuggled in. Brix tells a story about a goat that makes '+(s.f.sorrelAlly?'Sorrel laugh so hard she has to lie down.':'Odessa snort her drink. Sorrel, of course, doesn’t come.')+(s.rel.ezra>=2?' Ezra turns up halfway through with Archie and Charlie tucked under his arms, which makes him instantly the most popular person on the roof.':'')+' Callum pretends not to know where any of you are.'}
+c3_night:{ch:3,art:'valley',type:'end',next:'c4',t:s=>`${s.f.odessaFailed?'There’s no celebration that night. Odessa sits on her bunk with her knees pulled up and won’t talk to anyone. Cadets who fail the Gauntlet are allowed one retry, alone, in three days. If she fails that, she won’t stand in the Threshing field at all.\n\nWhen you try to say something, she rolls over to face the wall.':s.f.brixHurt?'The squad goes up to the roof that night, but nobody really feels like celebrating. Odessa saves a cup of something terrible for Brix, “for when he’s back,” and nobody says what everyone is thinking: when he’s back, the Threshing will be over.':'That night, the whole squad sneaks onto the roof with a bottle of something terrible that Odessa smuggled in. Brix tells a story about a goat that makes '+(s.f.sorrelAlly?'Sorrel laugh so hard she has to lie down.':'Odessa snort her drink. Sorrel, of course, doesn’t come.')+(s.rel.ezra>=2?' Ezra turns up halfway through with Archie and Charlie tucked under his arms, which makes him instantly the most popular person on the roof.':'')+' Callum pretends not to know where any of you are.'}
 
 Later, when the others have gone to bed, you stay out alone and look down into the valley.
 
@@ -968,12 +1097,705 @@ Then it’s gone.
 
 The Threshing is in two weeks. The dragons are choosing.
 
-And one of them, you think, has already started watching.`}
+And one of them, you think, has already started watching.`},
+c4:{ch:4,art:'court',t:s=>`Two weeks until the Threshing, and the whole Quadrant has gone strange with it.
+
+People sleep badly. People fight over nothing. Upperclassmen who already have dragons stop bothering to learn first-years’ names, because why would they, yet. At night, sometimes, you hear wings over the barracks, slow and enormous, and nobody talks about it in the morning.
+
+${s.f.odessaFailed?'Odessa has three days until her retry. She hasn’t eaten properly since she fell.':s.f.brixHurt?'Brix is out of the infirmary on crutches. He comes to every meal and every formation, and he watches the rest of you train with an expression you can’t bear to look at for long.':'Your squad is the only thing that feels steady.'}`,c:s=>{
+ if(s.f.odessaFailed){const c=[
+  {t:'Spend every night of the next three on the practice course with her, coaching her through the rope swing.',go:'c4_retry',fx:{heart:1,odessa:2,grit:-1,f:{coached:1}}},
+  {t:'Give her space. She has to do this herself, or it won’t mean anything.',go:'c4_retry',fx:{cunning:1}}];
+  if(s.f.sorrelAlly)c.splice(1,0,{t:'Ask Sorrel to help train her. Sorrel’s the best climber in the squad.',go:'c4_retry',fx:{sorrel:1,odessa:1,f:{coached:1,sorrelCoach:1}},tag:'Sorrel'});
+  return c}
+ if(s.f.brixHurt)return [
+  {t:'Sit with Brix at the edge of the field during practice, every day, so he isn’t alone.',go:'c4_eve',fx:{heart:1,brix:2,f:{satWithBrix:1}}},
+  {t:'Keep your head down and train. You can’t help him by falling behind yourself.',go:'c4_eve',fx:{grit:1}}];
+ return [
+  {t:'Train with your squad, every hour you can.',go:'c4_eve',fx:{grit:1,odessa:1,brix:1}},
+  {t:'Spend your evenings in the Archives, reading everything about how dragons choose.',go:'c4_eve',fx:{cunning:1,f:{readLore:1}}},
+  {t:'Sneak up to the ridge at dusk and watch the dragons in the valley.',go:'c4_eve',fx:{courage:1,f:{watchedDragons:1}}}]}},
+c4_retry:{ch:4,art:'gauntlet',t:s=>{const pass=s.f.coached||s.rel.odessa>=2;return pass?`On the morning of her retry, Odessa walks to the bottom of the Gauntlet alone, with the whole squad watching from the ridge.
+
+${s.f.sorrelCoach?'Sorrel spent three nights teaching her where to put her feet. It shows.':s.f.coached?'You spent three nights on that rope swing with her, until both your hands bled. It shows.':'She went out alone every night. You don’t know what she did out there. It shows anyway.'}
+
+She takes the rope swing like she was born on it. She doesn’t look down once. When she comes over the top, she raises both fists over her head, and the whole ridge roars.
+
+She finds you in the crowd afterward and nearly knocks you flat. “I’m going to the Threshing,” she says into your shoulder. “I’m going.”`:`On the morning of her retry, Odessa walks to the bottom of the Gauntlet alone, with the whole squad watching from the ridge.
+
+She gets past the wall. She gets past the logs. At the rope swing, she hesitates, just for a heartbeat, the way she did the first time.
+
+She falls.
+
+She lies in the net for a long time before she climbs out. She doesn’t look up at the ridge.
+
+That night, she packs her things into a smaller bag. Cadets who fail the Gauntlet twice don’t stand in the Threshing field. She’ll stay in the Quadrant, unbonded, and try again next year, if she lives that long.
+
+“It isn’t your fault,” she tells you, and you can hear that she’s trying very hard to mean it.`},c:s=>[{t:'Go to the Threshing.',go:'c4_eve',fx:(s.f.coached||s.rel.odessa>=2)?{odessa:1}:{heart:-1,f:{odessaOut:1}}}]},
+c4_eve:{ch:4,art:'night',t:s=>`The night before the Threshing, nobody in the barracks sleeps.
+
+${s.rel.ezra>=2?'Ezra finds you on the stairs after curfew, with Archie tucked under one arm and Charlie trotting behind. He sets Archie in your lap without asking.\n\n“Kaedrith says the dragons have been arguing all week,” he says quietly. “Over a few of you. He won’t tell me who.” He hesitates. “Don’t do anything heroic out there tomorrow. Or, if you do, do it carefully.”':'You lie in your bunk and listen to the wind and try not to think about the cadets who walk into the valley and don’t walk out.'}
+
+${s.f.readLore?'You keep turning over something you read in the Archives: a dragon chooses for what you are, not what you can do. It isn’t comforting. You’re not sure what you are yet.':s.f.watchedDragons?'You keep seeing them in your head, the way you saw them from the ridge at dusk: huge and patient and terrifying, and one of them, a little apart from the others, lifting its head toward the ridge as if it knew you were there.':'Tomorrow, something enormous will look at you and decide whether you’re worth keeping.'}`,c:[
+ {t:'Get some sleep, any way you can.',go:'c4_field',fx:{grit:1}},
+ {t:'Write a letter home, just in case.',go:'c4_field',fx:{heart:1,f:{wroteHome:1}}},
+ {t:'Go over every Threshing story you’ve heard, looking for the trick to it.',go:'c4_field',fx:{cunning:1}}]},
+c4_field:{ch:4,art:'field',t:s=>`At dawn, the first-years who are left walk down into the valley.
+
+It’s a long, green bowl cut into the mountains, with a stream running through it and boulders the size of houses scattered across the grass. And everywhere, lying among the boulders like they’ve always been there, are dragons. Dozens of them. Red and green and brown and blue and orange, every one of them the size of a barn, and every one of them watching.
+
+The rules are simple. You have until the sun touches the western ridge. Walk. Let them see you. If one chooses you, you’ll know. If none does, walk back out, if you can.
+
+Not everyone walks back out. Dragons aren’t gentle with cadets they don’t want, and not every cadet in this valley is here to be chosen. Some are here to make sure there are fewer people competing.
+
+${s.f.odessaOut?'Odessa isn’t with you. You catch yourself looking for her anyway.':'Odessa squeezes your hand, once, and lets go.'}${s.f.brixHurt?' Brix is watching from the ridge, leaning on his crutches.':''}`,c:[
+ {t:'Walk straight toward the biggest, fiercest dragons in the valley. Let them see you aren’t afraid.',go:'c4_ambush',fx:{courage:1,f:{tApproach:'courage'}}},
+ {t:'Hang back at the edge and watch. Work out which dragons are watching whom.',go:'c4_ambush',fx:{cunning:1,f:{tApproach:'cunning'}}},
+ {t:'Stay with your squad. Whatever happens in this valley, you won’t let it happen to them alone.',go:'c4_ambush',fx:{heart:1,f:{tApproach:'heart'}}},
+ {t:'Head for the far end of the valley, up where the ground gets steep and almost nobody goes.',go:'c4_ambush',fx:{grit:1,f:{tApproach:'grit'}}}]},
+c4_ambush:{ch:4,art:'field',t:s=>{const you=s.f.jack===2||s.f.fought;return you?`By midmorning, you understand that you’re being followed.
+
+Three cadets, keeping their distance, moving when you move. Barlowe’s friends. ${s.f.fought?'One of them has a nose that still sits crooked from the stairwell.':''} Barlowe himself is nowhere in sight. He’ll be off hunting the biggest dragon in the valley. He’s sent his friends to finish what he started.
+
+They catch you in a narrow gap between two boulders, where nobody on the ridge can see.
+
+“Nothing personal,” says the one in front, and draws a knife. “Well. A little personal.”`:`By midmorning, you hear it: a scream, cut short, from behind a cluster of boulders.
+
+You round the rocks and see three of Barlowe’s friends with a first-year pinned against the stone. A thin boy from Second Wing, with ink on his fingers and a nosebleed. You don’t know his name. One of them has a knife to his throat.
+
+“Fewer of us,” the one with the knife is saying, “means better odds for the rest. You understand.”
+
+They haven’t seen you yet.`},c:s=>{const you=s.f.jack===2||s.f.fought;
+ if(you)return [
+  {t:'Stand your ground. Make them come to you.',go:'c4_dragon',fx:{courage:1}},
+  {t:'Talk. Tell them dragons are watching, and dragons don’t choose cowards who kill in corners.',go:'c4_dragon',req:{cunning:2},fx:{cunning:1}},
+  {t:'Go for the one with the knife first, fast, before the others can close in.',go:'c4_dragon',req:{grit:2},fx:{grit:1}},
+  {t:'Scream for anyone who might hear.',go:'c4_dragon',fx:{heart:1}}];
+ return [
+  {t:'Step out from behind the rocks and tell them to let him go.',go:'c4_dragon',fx:{courage:1,f:{savedBoy:1}}},
+  {t:'Throw a rock to bounce off the boulders behind them, and drag the boy away while they turn.',go:'c4_dragon',req:{cunning:2},fx:{cunning:1,f:{savedBoy:1}}},
+  {t:'Back away before they see you. You can’t save everyone, and you’d be outnumbered.',go:'c4_walked',fx:{heart:-2,cunning:1,f:{leftBoy:1}}}]}},
+c4_walked:{ch:4,art:'field',t:`You back away, very quietly, and keep walking.
+
+Behind you, the boy screams again. Then he doesn’t.
+
+You walk for a long time after that without seeing anything. You’ll hear that scream later, for a long time. Some nights you’ll hear it for years.
+
+And then the ground shakes under your feet, and a shadow falls over you, and you understand that you weren’t the only one watching.`,c:[{t:'Turn around.',go:'c4_bond'}]},
+c4_dragon:{ch:4,art:'field',t:s=>`The ground shakes.
+
+A shadow falls over all of you, and every one of Barlowe’s friends goes white, because something enormous has landed on the boulder above your head, and it is looking down at them with a slitted golden eye the size of a cartwheel.
+
+It opens its mouth. The air goes hot.
+
+They run. ${s.f.savedBoy?'The boy from Second Wing runs too, in the other direction, gasping out a thank-you over his shoulder.':''}
+
+You don’t run. You can’t. Your legs won’t work. The dragon swings its head down until it’s level with yours, close enough that its breath stirs your hair.
+
+And a voice that isn’t a voice speaks inside your skull.`,c:[{t:'Look up at it.',go:'c4_bond'}]},
+c4_bond:{ch:4,art:'bond',on:s=>{if(!s.f.dragon)s.f.dragon=pickDragon(s)},t:s=>{const D=dragonOf(s);return `It’s a ${D.kind}, and it is the most beautiful and frightening thing you have ever seen.
+
+${D.intro}
+
+*${D.first}*`},c:s=>[
+ {t:'“Then I suppose you’ll have to put up with me.”',go:'c4_bond2',fx:{courage:1,drag:1,f:{bondTone:'bold'}}},
+ {t:`Bow your head. Say nothing. Let ${dragonOf(s).obj} see you mean it.`,go:'c4_bond2',fx:{heart:1,drag:1,f:{bondTone:'respect'}}},
+ {t:'“Why me?”',go:'c4_bond2',fx:{cunning:1,drag:1,f:{bondTone:'why'}}}]},
+c4_bond2:{ch:4,art:'bond',t:s=>{const D=dragonOf(s);return `${D.reply[s.f.bondTone]}
+
+*I am ${D.name},* the dragon says. *And you are mine, {n}. Try not to die before I have finished deciding whether that was wise.*
+
+Something settles into the back of your mind, warm and vast and a little bit amused, like a hearth fire in a very large room. You will never be alone in your own head again.
+
+You find that you don’t mind.`},c:[{t:'Walk out of the valley.',go:'c4_after'}]},
+c4_after:{ch:4,art:'court',t:s=>{const D=dragonOf(s);const sorrel=s.f.sorrelAlly?'Sorrel walks out of the valley beside a sleek green daggertail, not a red. She catches your eye and lifts her chin. “Mother will be furious,” she says. “I can’t wait.”':s.f.sorrelEnemy?'Sorrel walks out of the valley under the shadow of an enormous red, exactly as her mother wanted. She doesn’t look happy about it. She doesn’t look at you at all.':'Sorrel comes out beside a red, as her mother wanted. When she sees you, she nods once, which from Sorrel is practically an embrace.';return `They’re waiting at the mouth of the valley: the ones who made it.
+
+${s.f.odessaOut?'Odessa is there, on the ridge, unbonded and cheering anyway, louder than anyone.':'Odessa comes out half-running beside a small, furious orange scorpiontail who seems to find her hilarious. “Her name is Tamhra,” Odessa says, dazed. “She says I talk too much. She also says she likes it.”'}
+
+${sorrel}
+
+${s.f.brixHurt?'Brix watches from the ridge. There will be another Threshing next year. Everyone tells him so. He nods every time.':'And Brix, last of all, walks out beside a vast, placid brown who has to duck under the archway. He’s grinning like a child. “His name is Garrow,” he says. “He says I can stop being afraid of heights now. He says he’ll handle the heights.”'}
+
+${s.f.leftBoy?'The boy from Second Wing doesn’t walk out. You see his name on the death roll the next morning, and you say it once, under your breath, and it doesn’t help at all.':s.f.savedBoy?'The thin boy from Second Wing walks out beside a green. He finds you in the crowd and grips your hand and doesn’t let go for a long time.':''}
+
+Across the field, Callum finds you and looks up at ${D.name} for a long moment. “Well,” he says. “That’s going to make you interesting.”`},c:[{t:'Rest. Tomorrow, you learn to fly.',go:'c4_end'}]},
+c4_end:{ch:4,art:'bond',type:'end',next:'c5',t:s=>{const D=dragonOf(s);return `That night, ${D.name} doesn’t sleep in the valley with the other dragons. ${D.pr} curls up on the cliff above the barracks instead, close enough that you can feel ${D.obj} there through the stone.
+
+*Sleep,* ${D.name} says in your head. *Tomorrow you will fall off me at least once. I would like you rested for it.*
+
+You sleep better than you have since Conscription Day.`}},
+c5:{ch:5,art:'sky',t:s=>{const D=dragonOf(s);return `Flight lessons start at dawn, on the training field below the cliffs.
+
+The riders’ saddles are leather and steel and look nothing like anything you’ve sat on before. ${D.name} lowers ${D.pos} shoulder for you with the air of someone doing an enormous favor, and waits, not patiently, while you climb.
+
+*You are holding the pommel like it owes you money,* ${D.name} observes.
+
+Then ${D.pr.toLowerCase()} launches, and the ground falls away, and your stomach stays somewhere behind on the field.
+
+The wind is a wall. Your eyes stream. Below, the whole of Basgiath shrinks to a toy.`},c:s=>{const D=dragonOf(s);return [
+ {t:'Lock your thighs, grip the pommel, and hold on with everything you have.',go:'c5_fly',fx:{grit:1,f:{flew:'grip'}}},
+ {t:`Loosen up. Lean into ${D.name}’s movement and trust ${D.obj} not to drop you.`,go:'c5_fly',fx:{heart:1,drag:1,f:{flew:'trust'}}},
+ {t:`Tell ${D.name} where to go. You’re the rider. Someone has to be in charge.`,go:'c5_fly',fx:{courage:1,drag:-1,f:{flew:'command'}}},
+ {t:'Watch how the older riders sit, and copy their weight shifts in the turns.',go:'c5_fly',fx:{cunning:1,f:{flew:'watch'}}}]}},
+c5_fly:{ch:5,art:'sky',t:s=>{const D=dragonOf(s);return ({grip:`You hold on. Through every bank, every drop, every stomach-turning roll, you hold on until your legs shake and your knuckles go white.
+
+When ${D.name} lands, you slide off the saddle and your legs fold under you entirely.
+
+*Adequate,* says ${D.name}. *Tomorrow, try breathing as well.*`,trust:`It goes against every instinct in your body. You do it anyway: loosen your grip, let your weight sway with the great muscles moving under you.
+
+And it changes. It stops being something done to you and starts being something you’re doing together. You feel ${D.name}’s satisfaction through the bond, warm as sunlight.
+
+*There you are,* ${D.pr.toLowerCase()} says. *I was beginning to think you were going to spend your whole life clenched.*`,command:`“Left,” you say. “Go left. Lower.”
+
+There is a pause, long and very cold. Then ${D.name} rolls, lazily, all the way over, and you are hanging upside down above the training field by your thighs alone.
+
+*I am not a horse,* ${D.name} says, as you scream. *I will go where we decide. You will ask. Try again.*
+
+${D.pr} rights ${D.obj}self eventually. You’ve learned something. So has ${D.pr.toLowerCase()}.`,watch:`You watch the third-years. They don’t grip. They shift: weight to the outside of a turn, forward on the climb, back on the dive. You try it.
+
+The first time, you nearly come off. The second time, ${D.name} makes a small surprised sound in your head. The third time, you get it.
+
+*Hm,* says ${D.name}. *You learn faster than the others. Don’t let it go to your head.*`})[s.f.flew]},c:[{t:'Keep training.',go:'c5_sig'}]},
+c5_sig:{ch:5,art:'mat',on:s=>{if(!s.f.signet)s.f.signet=pickSignet(s)},t:s=>{const G=signetOf(s);return `It happens six weeks after the Threshing, the way it happens for everyone: without warning, and all at once.
+
+${G.manifest}
+
+Professor Carr has a word for it, the one every bonded rider waits for: *signet*. The power that comes from the bond, shaped by the rider it passes through.
+
+Yours is ${G.name.toLowerCase()}.
+
+${G.meaning}`},c:s=>[
+ {t:'Go to Professor Carr and declare it. Train it properly, in the open, where everyone can see.',go:'c5_open',fx:{courage:1,f:{sigOpen:1}}},
+ {t:'Hide it. A signet nobody knows about is a weapon nobody can take from you.',go:'c5_hide',fx:{cunning:1,f:{sigHidden:1}}},
+ {t:'Tell only your squad. They’ve earned it.',go:'c5_squad',fx:{heart:1,odessa:1,brix:1,sorrel:1,f:{sigSquad:1}}}]},
+c5_open:{ch:5,art:'mat',t:s=>{const G=signetOf(s);return `Professor Carr is an old man with a terrifying beard and no patience at all, and when you tell him, he looks at you for a long time over his spectacles.
+
+“${G.name},” he repeats. “Show me.”
+
+You show him. He makes a note.
+
+From then on, you train with him twice a week, alone, in a stone room at the bottom of the academic wing. He is brutal and exact and you get better faster than you could have imagined.
+
+But the week after, the Commandant stops beside your table at breakfast and says your name, just once, pleasantly, as if he’s committing it to memory. After that, you notice him noticing you.`},c:[{t:'Keep your head down.',go:'c5_jack',fx:{f:{watched:1}}}]},
+c5_hide:{ch:5,art:'night',t:s=>{const G=signetOf(s);return `You tell no one. Not Carr, not Callum, not even ${s.rel.odessa>=2?'Odessa, though keeping it from her is like swallowing a stone':'the people you trust most'}.
+
+You practice at night, alone on the cliff where ${dragonOf(s).name} sleeps. ${G.practice}
+
+*You know,* ${dragonOf(s).name} says one night, *that secrets have weight. Sooner or later, you will have to set this one down.*
+
+“Not yet,” you tell ${dragonOf(s).obj}.`},c:[{t:'Not yet.',go:'c5_jack'}]},
+c5_squad:{ch:5,art:'night',t:s=>{const G=signetOf(s);return `You gather them on the roof after curfew: ${squadNames(s)}. You tell them. Then you show them.
+
+${s.f.odessaOut?'Odessa, who has no dragon and no signet and may never have either, is the first to throw her arms around you.':'Odessa shrieks so loudly that Callum shouts at you all through the floor.'} ${s.f.sorrelEnemy?'Sorrel, who barely speaks to you now, looks at what you can do for a long moment and then says, coolly, “Useful.” It’s more than she’s said to you in weeks.':'Sorrel nods slowly, already thinking about what it means tactically.'} ${s.f.brixHurt?'Brix just grins.':'Brix just says, “Knew it,” and grins.'}
+
+“We don’t tell anyone,” Odessa says firmly, and everyone agrees. You have never been so sure of anything as you are that they mean it.`},c:[{t:'Go to bed happy.',go:'c5_jack'}]},
+c5_jack:{ch:5,art:'mat',t:s=>{const why=s.f.jack===2||s.f.fought?'You knew this was coming. You’ve known since the parapet.':s.f.disciplined?'He’s been waiting for this since he got your dagger taken.':'You don’t even know what you did. Maybe nothing. Maybe that’s the point: you got a dragon, and a signet, and he wanted to see if he could take something from you.';return `The challenge comes on a grey morning, in front of the whole Quadrant.
+
+Jack Barlowe steps onto the mat, rolls his shoulders, and points at you.
+
+“{n},” he says. “I challenge you.”
+
+${why}
+
+He bonded at the Threshing too. Now he’s bigger, faster, and meaner than he was on the parapet, and he fights like he enjoys it. Challenges between bonded riders are rare. They’re rare because they end badly.
+
+The mat goes quiet. ${s.f.yielded?'Somebody whispers, “She yielded to Vance. She’ll yield to him.”':''} Across the room, you see Callum’s jaw set.
+
+Barlowe smiles. “Yield now,” he says, “and I’ll only break one arm.”`},c:s=>{const G=signetOf(s);return [
+ {t:'Outlast him. Take everything he has and still be standing.',go:'c5_win',req:{grit:5},fx:{grit:1}},
+ {t:'Go straight through him before he expects it.',go:'c5_win',req:{courage:5},fx:{courage:1}},
+ {t:'Use his rage. Make him overcommit, then make him pay for it.',go:'c5_win',req:{cunning:5},fx:{cunning:1}},
+ {t:`Use your signet. ${G.fightHint}`,go:'c5_win',fx:{f:s.f.sigHidden?{usedSig:1,sigExposed:1}:{usedSig:1}},tag:G.name},
+ {t:'Yield before he hurts you badly.',go:'c5_yield',fx:{courage:-2,f:{yieldJack:1}}}]}},
+c5_win:{ch:5,art:'mat',t:s=>{const G=signetOf(s);return `It isn’t pretty. He’s heavier than you and he hits like a falling wall.
+
+${s.f.usedSig?`But then you stop holding back. ${G.fightWin}${s.f.sigExposed?'\n\nThe whole room sees it. Every face in the hall turns toward you at once. There’s no hiding it now.':'\n\nIn the doorway, Professor Carr nods once, as if you’ve passed a test.'}`:'But you’ve been getting stronger all year, and he hasn’t been paying attention. When he finally overcommits, you’re ready, and he goes down hard.'}
+
+And then he’s on his back on the mat, and you have your knee on his chest and your forearm across his throat, and he can’t get up.
+
+Under the Codex, a challenge ends when someone yields, or can’t continue. Or dies.
+
+Barlowe looks up at you, and he doesn’t yield. He grins, with blood in his teeth.
+
+“Go on, then,” he says. “Finish it. Or I’ll come for you again, and next time I won’t lose.”`},c:[
+ {t:'Get up. Walk away. Let Emetterio call it.',go:'c5_spare',fx:{heart:1,f:{spared:1}}},
+ {t:'Finish it.',go:'c5_kill',fx:{grit:1,heart:-1,f:{killedJack:1}}}]},
+c5_spare:{ch:5,art:'mat',t:`You take your arm off his throat and stand up.
+
+“No,” you say. “I don’t think you will.”
+
+Emetterio calls it. Barlowe lies there for a long moment, staring up at the ceiling. When he finally gets to his feet, he doesn’t look at you, and he doesn’t smile.
+
+Callum finds you afterward. “That was either very brave or very stupid,” he says. “He’ll remember it.”
+
+“I know.”
+
+“So will everyone else,” Callum says, and there’s something in his voice that might be respect.`,c:[{t:'Go and find your dragon.',go:'c5_end'}]},
+c5_kill:{ch:5,art:'mat',t:`You don’t let him get up.
+
+It takes longer than you expect. It’s quieter than you expect. When it’s over, nobody in the room is breathing, and Emetterio’s voice is very flat when he says, “The challenge is concluded.”
+
+You walk off the mat. Your hands don’t shake until you’re outside.
+
+Jack Barlowe’s name is on the death roll the next morning. A few people look at you differently after that. Some of them look at you with fear. A few look at you with something worse: approval.
+
+You don’t sleep much that week.`,c:[{t:'Go and find your dragon.',go:'c5_end'}]},
+c5_yield:{ch:5,art:'mat',t:`“I yield,” you say.
+
+He hits you anyway, once, hard, after you’ve said it, and Emetterio has to drag him off you. It’s the kind of thing that gets a cadet punished. Barlowe doesn’t seem to care.
+
+You lie on the mat and taste blood and listen to the whole Quadrant go back to talking.
+
+He’s still out there. He knows he can make you yield now. That’s worse than the bruises.
+
+${'Callum helps you up. He doesn’t say anything. That’s worse, too.'}`,c:[{t:'Go and find your dragon.',go:'c5_end'}]},
+c5_end:{ch:5,art:'bond',type:'end',next:'c6',t:s=>{const D=dragonOf(s);return `You climb the cliff path at dusk and find ${D.name} waiting, a dark shape against the stars.
+
+${s.f.killedJack?`*It will sit in you for a long time,* ${D.pr.toLowerCase()} says. *That is how it should be. The ones it does not sit in are the ones to fear.*`:s.f.spared?`*Mercy,* ${D.name} says, thoughtfully, *is a blade with no handle. Be careful how you hold it.*`:`*He hurt you,* ${D.name} says, and the bond goes very hot and very still. *I will remember his dragon’s name.*`}
+
+You lean against ${D.pos} side, against the slow vast furnace of ${D.pos} breathing, and for a while, neither of you says anything at all.`}},
+c6:{ch:6,art:'night',t:s=>s.rel.ezra>=2?`Winter comes to Basgiath hard and early. The river freezes. The cliffs grow beards of ice. You fly every day anyway, until you can do it in the dark.
+
+One night, there’s a knock on the barracks window. Third floor.
+
+You open it and find Ezra Hale grinning at you from the back of a very large brown clubtail, who is clinging to the wall below like an enormous, disgruntled cat.
+
+“Kaedrith wants to show ${dragonOf(s).name} the hot springs on the north ridge,” he says. “Allegedly. You should come. To supervise.”
+
+Behind you, Odessa makes a noise into her pillow that sounds a lot like *finally.*`:`Winter comes to Basgiath hard and early. The river freezes. The cliffs grow beards of ice. You fly every day anyway, until you can do it in the dark.
+
+You see Ezra Hale sometimes, crossing the courtyard or laughing with the other second-years in the dining hall. Once, you pass him on the back stairs with Charlie under one arm, and Charlie wriggles wildly toward you. Ezra holds on to him and gives you a polite, careful nod.
+
+You realize you’ve missed him. You’re not sure he knows that.`,c:s=>s.rel.ezra>=2?[
+ {t:'Climb out the window.',go:'c6_springs',fx:{courage:1,ezra:1}},
+ {t:'“It’s past curfew, Hale.” Then climb out the window anyway.',go:'c6_springs',fx:{cunning:1,ezra:1}},
+ {t:'Tell him not tonight. You have a dawn flight, and he’s a distraction you can’t afford.',go:'c6_games',fx:{grit:1,ezra:-1,f:{refusedEzra:1}}}]:[
+ {t:'Go down to the kitchens that night, and find him.',go:'c6_kitchen',fx:{heart:1,ezra:2}},
+ {t:'Let it go. You have enough to carry this year.',go:'c6_games',fx:{grit:1}}]},
+c6_kitchen:{ch:6,art:'night',t:s=>`He’s there, of course. Same spot by the hearth. Archie looks up first and, after a long and serious consideration, thumps his stub of a tail on the floor, twice.
+
+“Hey,” Ezra says, surprised.
+
+“Hey.” You sit down on the warm stones. Charlie is in your lap before you’re fully settled. “I think I owe you a conversation.”
+
+He looks at you for a while. Then he hands you half of whatever he’s eating.
+
+“Start with the stew,” he says. “Everybody hates the stew. It’s a good place to start.”
+
+You talk until the fire goes out.`,c:[{t:'Walk back up with the dogs at your heels.',go:'c6_games',fx:{f:{reconciled:1}}}]},
+c6_springs:{ch:6,art:'sky',t:s=>{const D=dragonOf(s);return `You fly north through the black, cold sky, with ${D.name} and Kaedrith wingtip to wingtip, until you see steam rising pale from a high, hidden hollow in the mountains.
+
+The springs are warm and green-blue and smell faintly of sulfur. The dragons settle on the rocks above, pretending very hard not to watch. You and Ezra sit on the edge with your boots off and your feet in the water and talk about everything: the Threshing, home, the dogs, whether Kaedrith has ever once in his life been impressed by anything.
+
+“He was impressed by you,” Ezra says. “At the Gauntlet. He told me.” He looks at the water. “So was I. I’ve been impressed by you since the parapet, honestly. It’s getting a bit embarrassing.”
+
+${D.name}, from the rocks above: *Oh, for the gods’ sake.*`},c:s=>[
+ {t:'Kiss him. Properly, this time.',go:'c6_springs2',fx:{courage:1,ezra:2,f:{together:1}}},
+ {t:'Take his hand, and leave it there.',go:'c6_springs2',fx:{heart:1,ezra:2,f:{together:1,gentle:1}}},
+ {t:'Tell him you feel it too, but you want to survive this year before you let it mean anything.',go:'c6_springs2',fx:{grit:1,ezra:1,f:{waiting:1}}}]},
+c6_springs2:{ch:6,art:'sky',t:s=>s.f.waiting?`He nods slowly. “Survive the year,” he says. “Okay. I can wait that long.” Then he grins. “I’ll be very annoying about it, though. Just so you know.”
+
+“I’d expect nothing less.”
+
+On the rocks above, Kaedrith makes a sound like a disappointed avalanche.`:s.f.gentle?`You take his hand. He goes very still, and then his fingers close around yours, warm despite the cold.
+
+Neither of you says anything for a long time. Neither of you lets go.
+
+On the way back, Kaedrith flies so close to ${dragonOf(s).name} that their wingtips almost touch, and ${dragonOf(s).name} lets him.`:`You kiss him.
+
+He makes a small, surprised sound, and then he kisses you back like he’s been thinking about it since the parapet, which, it turns out, he has.
+
+Above you, two very large dragons have a very loud conversation in your heads about how long that took. You both ignore them.`,c:[{t:'Fly home before dawn.',go:'c6_games'}]},
+c6_games:{ch:6,art:'sky',t:s=>`In early spring come the war games.
+
+Every squad in every wing is thrown into the mountains for three days with a banner to protect and a banner to steal. Real dragons, blunted weapons, real bruises. Squads that perform well get the best rotations to the border. Squads that don’t get the worst.
+
+First Squad, Tail Section draws Second Wing’s Flame Section: the best squad in the Quadrant.
+
+${squadStrength(s)<3?'You’re short. '+(s.f.brixHurt?'Brix has no dragon. ':'')+(s.f.odessaOut?'Odessa has no dragon. ':'')+'You’ll have to be clever.':'For the first time all year, all of you can fly.'}
+
+Callum gathers you on the ridge. “I need someone on every job,” he says. “Where do you want to be?”`,c:[
+ {t:'Scout. Fly ahead alone, find their banner, and get back without being seen.',go:'c6_result',fx:{cunning:1,f:{role:'cunning'}}},
+ {t:'Lead the attack. Someone has to go first.',go:'c6_result',fx:{courage:1,f:{role:'courage'}}},
+ {t:'Hold your own banner. Nobody gets past you.',go:'c6_result',fx:{grit:1,f:{role:'grit'}}},
+ {t:'Keep the squad together. Watch everyone’s backs.',go:'c6_result',fx:{heart:1,f:{role:'heart'}}}]},
+c6_result:{ch:6,art:'sky',on:s=>{s.f.wonGames=s.st[s.f.role]+squadStrength(s)>=9?1:0},t:s=>{const won=s.f.wonGames;const D=dragonOf(s);return won?`It comes down to the last hour of the last day.
+
+${({cunning:`You find their banner by noticing what nobody else did: a thread of smoke where no camp should be. You and ${D.name} come in low, under the cloud line, and you’re gone with it before they know you were there.`,courage:`You go first, straight down the throat of their defense, and ${D.name} roars so loudly that two of their dragons simply refuse to engage. Behind you, the squad pours through the gap you made.`,grit:`They come at your banner four times. Four times you and ${D.name} meet them in the pass and hold. The fourth time, they don’t come back.`,heart:`When their ambush hits, you’re the one who sees it coming, because you’ve been watching everyone. You call it out. Nobody gets caught. And when the dust settles, it’s their squad that’s scattered, not yours.`})[s.f.role]}
+
+When the horns blow, First Squad, Tail Section holds both banners.
+
+Callum laughs out loud, for the first time you’ve ever heard. It sounds rusty from disuse. “You know what this means,” he says. “We get the prize rotation. Draithe. The eastern border.”
+
+Everyone cheers. Nobody stops to wonder why a quiet outpost would be a prize.`:`It comes down to the last hour of the last day, and it isn’t enough.
+
+${({cunning:'You find their banner, but they find you first, and by the time you’ve shaken them off, the horns are already blowing.',courage:'You go first, and you go hard, but they were waiting for exactly that. The squad behind you gets cut off.',grit:'You hold your banner as long as anyone could. It isn’t quite long enough.',heart:'You keep everyone together, and everyone alive, and when their final push comes, you just don’t have the numbers.'})[s.f.role]}
+
+Second Wing takes your banner with ten minutes to spare.
+
+Callum is quiet for a long time on the flight back. “Squads that lose get the rotation nobody wants,” he says finally. “For us, that’s Draithe. The eastern border. Nothing ever happens there. We’ll be bored out of our minds.”
+
+He’s wrong about that.`},c:[{t:'Prepare to leave.',go:'c6_over'}]},
+c6_over:{ch:6,art:'night',t:s=>`The night before you leave for Draithe, you take the long way back from the flight field, past the old archive tower.
+
+There are voices inside. Low, urgent. Third-years: you recognize a couple of them, the ones with the black rebellion relics twisting up their arms. The wingleader is with them.
+
+“…the wards are thinnest near Draithe now,” one of them is saying. “If they come through anywhere, it’ll be there.”
+
+“Then the shipment goes out tomorrow. Before the first-years arrive.”
+
+“And if they see something?”
+
+A pause. Then the wingleader’s voice, flat and cold: “Then they find out what we already know. Sooner than they’d like.”
+
+${s.f.wards?'*The wards.* You think of the note under your pillow. *Questions like that get first-years killed.*':s.f.sealed?'You think of the sealed report in Battle Brief. Some things are sealed because they’re dangerous. Some things are sealed because they’re true.':''}`,c:s=>{const c=[
+ {t:'Step into the doorway. Ask them what’s coming through the wards.',go:'c6_confront',fx:{courage:1,f:{confronted:1}}},
+ {t:'Slip away before anyone sees you. Remember every word.',go:'c6_end',fx:{cunning:1,f:{overheard:1}}},
+ {t:'Report it to the Commandant. Whatever they’re doing, it sounds like treason.',go:'c6_report',fx:{grit:1,f:{reportedEarly:1}}}];
+ if(s.f.signet==='cunning')c.splice(1,0,{t:'Listen harder. Your signet will tell you if they’re lying to each other.',go:'c6_truth',fx:{cunning:1,f:{overheard:1,heardTruth:1}},tag:'Truthsense'});
+ return c}},
+c6_truth:{ch:6,art:'night',t:`You let your signet open, and their words come through it clean as bells.
+
+None of them are lying. Not one word. The wards are failing. Something is coming through them. And these riders, the ones Basgiath watches most closely, are terrified of it, and they are not afraid of you, or the Commandant, or anyone else in this fortress.
+
+Only of whatever is out there.
+
+You slip away before they see you, with your heart going like a drum.`,c:[{t:'Go to bed. Try to sleep.',go:'c6_end'}]},
+c6_confront:{ch:6,art:'night',t:s=>`You step into the doorway.
+
+Every one of them turns at once. Somebody’s hand goes to a knife. The wingleader doesn’t move at all, and somehow that’s worse.
+
+“First-year,” he says. “You’re a long way from your barracks.”
+
+“What’s coming through the wards?”
+
+A long silence. You can see them deciding what to do with you.
+
+“You’re posted to Draithe,” he says at last. It isn’t a question. “Then you’ll see for yourself. When you do, don’t hesitate. Don’t try to talk to it. And whatever you do, don’t let it touch you.”
+
+${s.f.wards?'Then, unexpectedly, the broad-shouldered one with the relic on his forearm almost smiles. “You’re the one who asked about the wards in Battle Brief,” he says. “Should have burned the note, first-year.”\n\n“I did.”\n\n“Then you should have stopped asking.”':''}
+
+They let you go. You don’t sleep at all.`,c:[{t:'Leave for Draithe.',go:'c6_end',fx:{f:{warned:1}}}]},
+c6_report:{ch:6,art:'night',t:`The Commandant receives you in his office with every appearance of interest. He listens to the whole thing. He thanks you for your loyalty. He says he will look into it.
+
+The archive tower is searched before dawn. They find nothing at all.
+
+The next morning, as you saddle ${'your dragon'} for Draithe, one of the third-years with the black relic walks past you in the courtyard and doesn’t look at you, very deliberately.
+
+You realize, too late, that they know exactly who talked.`,c:[{t:'Leave for Draithe.',go:'c6_end'}]},
+c6_end:{ch:6,art:'outpost',type:'end',next:'c7',t:s=>{const D=dragonOf(s);return `You fly east at dawn: ${squadFlying(s)}, with Callum leading.
+
+${s.f.together||s.f.gentle?'Ezra flies the first hour alongside you before he has to turn back to his own wing. At the turn, Kaedrith dips a wing, and Ezra calls something across the wind that you can’t hear but understand anyway.':s.f.waiting?'Ezra is on the field to see you off. “Survive the year,” he calls up. “I’m holding you to it.”':''}
+
+The mountains roll away beneath you, and the sky gets bigger, and the border comes closer.
+
+*Something is wrong out here,* ${D.name} says, after the second day. *The air tastes strange. Like iron. Like something burned a long time ago.*`}},
+c7:{ch:7,art:'outpost',t:s=>`Draithe is a single stone tower on a bare ridge, with a walled yard, a village of thirty houses in the valley below, and the border running along the river beyond it. The outpost commander is a tired, grey-bearded rider named Oswin, with a tired, grey-scaled dragon. He seems pleased to have company.
+
+“Nothing happens here,” he tells you. “Gryphon fliers once a season, maybe. You’ll be bored stiff.”
+
+For a week, he’s right.
+
+On the eighth day, you fly the morning patrol along the river ${s.f.odessaOut?'with Callum':'with Odessa and Callum'}, and you find the farmstead.
+
+It isn’t burned. That’s the first thing that’s wrong. Gryphon raids burn things. This one is just… still. The door hangs open. Chickens wander the yard. And in the doorway lies a man who looks like every drop of life has been pulled out of him through his skin. He’s grey. Dried out. Like a husk.
+
+The grass around the house is grey too, in a wide, perfect circle. Dead. Drained.
+
+Callum stares at it for a long time. “I don’t know what this is,” he says quietly. ${s.f.signet==='cunning'?'And your signet tells you he is telling the truth.':''}`,c:s=>{const c=[
+ {t:'Fly back and report it to Commander Oswin at once.',go:'c7_oswin',fx:{grit:1,f:{toldOswin:1}}},
+ {t:'Search the farmstead. Whatever did this left tracks.',go:'c7_search',fx:{cunning:1,f:{searched:1}}},
+ {t:'Burn the house and the body, so nothing else finds them. It’s what you’d want, if it were you.',go:'c7_burn',fx:{heart:1,f:{burned:1}}}];
+ if(s.f.signet==='heart')c.splice(1,0,{t:'Kneel and try your signet on him. If there’s anything left to mend, you’ll find it.',go:'c7_mend',fx:{heart:1},tag:'Mending'});
+ return c}},
+c7_mend:{ch:7,art:'outpost',t:`You kneel beside him and put your hands on his chest and reach for him the way you’ve learned to, looking for the threads of what’s broken.
+
+There aren’t any.
+
+It isn’t that he’s broken. It’s that there is nothing *there*. Whatever was in him, the thing your signet knows how to find and knit back together, has been taken out entirely, the way you’d scrape out a bowl.
+
+You pull your hands back like you’ve been burned. You’re shaking.
+
+“What?” says Callum. “What is it?”
+
+“Something ate him,” you say. “Something *drank* him.”`,c:[{t:'Fly back to the outpost.',go:'c7_oswin',fx:{f:{toldOswin:1,knowsDrain:1}}}]},
+c7_search:{ch:7,art:'outpost',t:`You walk the edge of the grey circle. On the far side, the drained grass gives way to a line of footprints heading east, toward the river. Human. One set.
+
+And then, beside them, other marks. Long, three-toed, dragged. Too big for a gryphon. Too small for a dragon.
+
+At the riverbank, the tracks simply stop, as if whatever made them took to the air.
+
+Callum crouches by the last print and doesn’t say anything for a long time. Then he stands. “Back to the outpost,” he says. “Now. And don’t fly alone after dark.”`,c:[{t:'Fly back.',go:'c7_oswin',fx:{f:{sawTracks:1}}}]},
+c7_burn:{ch:7,art:'outpost',t:s=>{const D=dragonOf(s);return `You ask ${D.name} to do it. ${D.pr} does it without argument, which tells you more than anything else could.
+
+The farmstead goes up in one long breath of fire. The grey circle around it doesn’t burn, though. The grass is too dead to catch.
+
+*Whatever did this,* ${D.name} says as you watch, *I know its smell. I have not smelled it in four hundred years. I had hoped never to again.*
+
+“What is it?”
+
+${D.name} doesn’t answer. In all the time you’ve known ${D.obj}, ${D.pr.toLowerCase()} has never once refused to answer you.`},c:[{t:'Fly back to the outpost.',go:'c7_oswin',fx:{f:{dragonKnows:1}}}]},
+c7_oswin:{ch:7,art:'outpost',t:`Commander Oswin listens to your report in silence. His face doesn’t change. When you finish, he thanks you, and tells you it was very likely a sickness, a blight, and that he’ll send word to Basgiath.
+
+${''}You watch him write the letter. You watch him seal it.
+
+That night, you see him standing alone on the outpost wall, staring east toward the river, and his hand is on his sword the whole time.`,c:[{t:'Try to sleep.',go:'c7_flier'}]},
+c7_flier:{ch:7,art:'night',t:s=>`You wake to ${dragonOf(s).name}’s voice in your head, sharp as a slap. *Get up. Something is coming down. Wounded.*
+
+You’re on the wall in your shirtsleeves when it lands, hard, in the yard below: a gryphon, tawny and bleeding, and on its back a woman in Poromish leathers with an arrow through her shoulder.
+
+A flier. The enemy. In the middle of a Navarrian outpost.
+
+She sees you, and she doesn’t reach for her weapon. She holds up her empty hand instead.
+
+“Your wards,” she gasps. “They’re failing. They’re *coming*. The dark wielders. Tonight, maybe tomorrow. You have to get the village out. Please.”
+
+Behind you, the outpost is waking. In a minute, someone else will be here.`,c:s=>{const c=[
+ {t:'Get her off the gryphon and get pressure on that wound. Questions later.',go:'c7_help',fx:{heart:1,f:{helpedFlier:1}}},
+ {t:'Draw your weapon and question her. Who are the dark wielders? Why should you believe her?',go:'c7_question',fx:{cunning:1,f:{questioned:1}}},
+ {t:'Disarm her and take her prisoner. Let the commander decide.',go:'c7_prisoner',fx:{grit:1,f:{prisoner:1}}},
+ {t:'She’s the enemy. You were trained for exactly this.',go:'c7_kill',fx:{courage:1,heart:-2,f:{killedFlier:1}}}];
+ if(s.f.signet==='heart')c.splice(1,0,{t:'Heal her. Right now, before anyone can stop you.',go:'c7_help',fx:{heart:1,f:{helpedFlier:1,healedFlier:1}},tag:'Mending'});
+ if(s.f.signet==='cunning')c.splice(1,0,{t:'Ask her one question, and listen with your signet to the answer.',go:'c7_question',fx:{cunning:1,f:{questioned:1,truthFlier:1}},tag:'Truthsense'});
+ return c}},
+c7_help:{ch:7,art:'night',t:s=>`${s.f.healedFlier?'You lay your hands on her shoulder and reach. The arrowhead slides out on its own, and the torn flesh knits closed under your palms, and she stares at you as if you’ve grown wings.':'You get her down off the gryphon, and you press your folded shirt into the wound, and you hold it there while she grits her teeth and swears in a language you don’t know.'}
+
+“Why?” she asks. “You’re a rider.”
+
+“Because you landed here instead of running,” you say. “Nobody does that unless they have to.”
+
+She looks at you for a long moment. “My name is Maren,” she says. “I fly with the outpost at Kel. There’s nothing left of the outpost at Kel.”
+
+Footsteps on the stairs behind you. You turn, expecting Callum, or Oswin.
+
+It’s neither.`,c:[{t:'Turn around.',go:'c7_crew'}]},
+c7_question:{ch:7,art:'night',t:s=>`You draw. “Who are the dark wielders?”
+
+She laughs, then winces. “You really don’t know. They really haven’t told you.” She looks at you with something like pity. “They take their power from the land, instead of from a bond. From the earth. From *people*. They drain whatever they touch until it’s grey and dead. And your wards are the only thing that has ever kept them out of Navarre.”
+
+${s.f.truthFlier?'Your signet rings with every word like a struck bell. True. True. True. Every word of it is true.':'You want very badly for her to be lying. You can’t find the lie.'}
+
+${s.f.knowsDrain||s.f.sawTracks||s.f.dragonKnows?'You think of the grey man in the farmhouse doorway. You lower your blade.':''}
+
+Footsteps on the stairs behind you.`,c:[{t:'Turn around.',go:'c7_crew',fx:{f:{believed:1}}}]},
+c7_prisoner:{ch:7,art:'night',t:`You take her knife and bind her hands with your belt. She doesn’t resist. She just keeps talking, low and urgent, the whole time: about failing wards and grey villages and dark wielders who take their power from the land itself, and about how little time you have.
+
+You don’t answer. You don’t trust yourself to.
+
+Footsteps on the stairs behind you.`,c:[{t:'Turn around.',go:'c7_crew'}]},
+c7_kill:{ch:7,art:'night',t:`You don’t let yourself think. You were trained for this.
+
+It’s over fast. The gryphon screams, a sound you will hear for the rest of your life, and launches itself into the dark, riderless.
+
+You stand over her in the yard. In her hand, still, is the empty palm she held up to you. Not a weapon. She never reached for a weapon.
+
+Footsteps on the stairs behind you.`,c:[{t:'Turn around.',go:'c7_crew'}]},
+c7_crew:{ch:7,art:'night',t:s=>`Riders. Three of them, in the dark, who weren’t here an hour ago: third-years, with black rebellion relics winding up their arms. Behind them, on the ridge, the shapes of their dragons blot out the stars. And with them, the Fourth Wing’s wingleader.
+
+He takes in the yard in one glance: ${s.f.killedFlier?'the dead flier, the blood, you':s.f.prisoner?'the bound flier, you, your belt around her wrists':'the wounded flier, you, the blood on your hands'}.
+
+${s.f.reportedEarly?'“The first-year who talks to the Commandant,” he says, flat. “Of course it’s you.”':s.f.confronted||s.f.warned?'“I told you you’d see for yourself,” he says. “I didn’t think it would be this soon.”':'“First-year,” he says. “You’re about to learn something they don’t teach at Basgiath.”'}
+
+He tells you, quickly, because there isn’t time to tell it slowly.
+
+The dark wielders are real. They’ve been killing Poromiel for years. Basgiath knows. The leadership of Navarre has always known, and has hidden it, because the wards protect Navarre and no one else, and protecting Navarre is all they care about. The riders standing in front of you have been running weapons across the border in secret, to the only people actually fighting.
+
+“And now the wards are failing here,” he finishes. “Which means you’re about to be one of the people actually fighting. You can keep this to yourself and help us, or you can run to Oswin. Decide fast.”`,c:s=>{const c=[
+ {t:'“I’m in. What do you need?”',go:'c7_in',fx:{courage:1,f:{kept:1}}},
+ {t:'“I won’t tell anyone. But I’m not one of you.”',go:'c7_silent',fx:{cunning:1,f:{silent:1}}},
+ {t:'“This is treason. I’m going to Oswin.”',go:'c7_oswin2',fx:{grit:1,f:{reported:1}}}];
+ if(s.f.reportedEarly)c[0]={t:'“I was wrong to report you. Let me make it right.”',go:'c7_in',req:{heart:5},fx:{heart:1,f:{kept:1,redeemed:1}}};
+ return c}},
+c7_in:{ch:7,art:'night',t:s=>`He studies you for a long moment. Then he nods to one of the others, who unwraps a bundle from her saddle and holds out a dagger.
+
+The blade looks ordinary. The hilt doesn’t: it’s wrapped in something dark and faintly warm, like a stone that’s been lying in the sun.
+
+“Ordinary steel won’t kill them,” the wingleader says. “This will. You get one. Don’t lose it, don’t hesitate, and don’t miss.”
+
+${s.f.helpedFlier?'Behind you, Maren pushes herself upright. “I can fly,” she says. “I can warn the village. Give me the gryphon and an hour.”\n\nThe wingleader looks at you. It’s your call.':''}`,c:s=>s.f.helpedFlier?[
+ {t:'Let Maren warn the village.',go:'c7_end',fx:{heart:1,f:{venDagger:1,villageWarned:1}}},
+ {t:'Keep her here. You can’t risk trusting her that far.',go:'c7_end',fx:{cunning:1,f:{venDagger:1}}}]:[{t:'Take the dagger.',go:'c7_end',fx:{f:{venDagger:1}}}]},
+c7_silent:{ch:7,art:'night',t:`“Fair enough,” the wingleader says. He doesn’t seem surprised. “Then stay out of our way, and stay alive. Both will be harder than they sound.”
+
+They leave as fast as they came. ${'The flier goes with them.'}
+
+You stand alone in the yard for a long time afterward, with the truth sitting in your chest like a swallowed coal.`,c:[{t:'Go back inside.',go:'c7_end'}]},
+c7_oswin2:{ch:7,art:'outpost',t:s=>`You find Oswin in the tower and tell him everything.
+
+He listens. And then he sighs, a long, tired sound, and sits down heavily on the edge of his cot.
+
+“I know,” he says. “Gods help me, I’ve always known. Every commander on this border knows.” He looks up at you, and his eyes are wet. “We’re ordered not to say. We’re ordered to let them die on the other side of the river, because the wards hold on ours. And now the wards don’t hold anymore.”
+
+He gets up and buckles on his sword.
+
+“Your report will go to Basgiath,” he says. “If any of us are alive to send it.”`,c:[{t:'Go back outside.',go:'c7_end'}]},
+c7_end:{ch:7,art:'outpost',type:'end',next:'c8',t:s=>`The next day passes like a held breath.
+
+${s.f.villageWarned?'By noon, the village below is emptying. Maren flew house to house at dawn; the families are taking the mountain road west with whatever they can carry. Some of them wave up at the outpost as they go.':'In the village below, people go about their day. Children play in the river. Nobody has told them anything.'}
+
+You tell your squad what you can. ${s.f.kept?'Not everything. Enough.':s.f.reported?'Everything. It doesn’t help as much as you’d hoped.':'Some of it. It isn’t enough.'}
+
+At sunset, every dragon at Draithe lifts its head at the same moment and stares east, toward the river.
+
+*They are here,* says ${dragonOf(s).name}.`},
+c8:{ch:8,art:'battle',t:s=>{const D=dragonOf(s);return `They come out of the dark across the river: shapes in the sky first, dozens of them, long-necked and leathery and wrong. Wyverns. Smaller than dragons, faster than gryphons, and somehow *empty*, like something built rather than born.
+
+And on the far bank, walking out of the trees as if they have all the time in the world, figures in dark robes. Where they step, the grass goes grey.
+
+The outpost horn sounds. Oswin is shouting orders. Somewhere, a dragon screams.
+
+${D.name} lands in the yard in a spray of gravel and lowers ${D.pos} shoulder. *Get on,* ${D.pr.toLowerCase()} says. *Now. Choose where we fight, {n}. We cannot be everywhere.*`},c:s=>[
+ {t:`The village. ${s.f.villageWarned?'Most of the families got out, but not all of them.':'Nobody warned them. Thirty houses, full of families.'} Get between them and the wyverns.`,go:'c8_village',fx:{heart:1,f:{route:'village'}}},
+ {t:'The sky. Take the fight to the wyverns before they reach the outpost.',go:'c8_sky',fx:{courage:1,f:{route:'sky'}}},
+ {t:'The wall. Hold the outpost with your squad. Nobody gets through.',go:'c8_wall',fx:{grit:1,f:{route:'wall'}}},
+ {t:'The figures on the riverbank. Find the one controlling the wyverns, and end this at the source.',go:'c8_hunt',fx:{cunning:1,f:{route:'hunt'}}}]},
+c8_village:{ch:8,art:'battle',t:s=>{const D=dragonOf(s);const G=signetOf(s);return `You dive for the village with ${D.name}’s fire already building in ${D.obj} chest.
+
+${s.f.villageWarned?'Most of the houses are empty. Maren’s warning saved them. But there’s a light in the last house by the river, and a woman screaming for her son.':'The houses are full. People are running into the street in their nightclothes, staring up at the sky, not understanding what they’re seeing.'}
+
+Three wyverns come down on the village square. ${D.name} meets them head on, and the night turns orange.
+
+${G.battle}
+
+${s.rel.brix>=2||s.f.mended?'And then Brix is there, '+(s.f.brixHurt?'on foot, with an axe from the outpost woodpile,':'on Garrow,')+' bellowing like a bull, herding families up the mountain road while you hold the square.':'You do it alone. It takes everything you have.'}
+
+By the time the square is clear, ${s.f.villageWarned?'every last family is on the mountain road':'you’ve saved most of them. Not all. You’ll count the ones you didn’t for the rest of your life'}.
+
+Then, from up the ridge, you hear the outpost horn blow three times, which means a rider is down.`},c:[{t:'Fly for the outpost.',go:'c8_callum',fx:s=>s.f.villageWarned?{}:{heart:1}}]},
+c8_sky:{ch:8,art:'battle',t:s=>{const D=dragonOf(s);const G=signetOf(s);return `You climb into the dark, straight at them.
+
+The wyverns are fast and stupid and there are so many of them. ${D.name} tears through the first one and the second, and you hold on and fight from the saddle, and the sky is all fire and screaming and teeth.
+
+${G.battle}
+
+${s.f.sorrelAlly?'And then there’s a flash of green on your flank: Sorrel, on her daggertail, guarding your blind side like she’s done it all her life. “Together,” she shouts across the wind. “On three!” You go in together. Nothing in that sky can stand against the two of you.':s.f.sorrelEnemy?'Far off, over the river crossing, you see a red dragon fighting alone against six wyverns. Sorrel. You should go to her. You can’t get there. There are too many between you.':'Sorrel’s red is somewhere to your left, fighting her own battle. Neither of you has a moment to spare for the other.'}
+
+You clear the sky over the outpost. It feels like a victory, for a heartbeat.
+
+Then, from below, you hear the outpost horn blow three times, which means a rider is down.`},c:[{t:'Dive for the outpost.',go:'c8_callum',fx:{courage:1}}]},
+c8_wall:{ch:8,art:'battle',t:s=>{const D=dragonOf(s);const G=signetOf(s);return `You put ${D.name} down on the outpost wall, beside Callum and his dragon, and the two of you hold the gate.
+
+They come at it in waves. Wyverns first, then the dark figures behind them, walking calmly up the road while the grass dies at their feet.
+
+${G.battle}
+
+${s.f.odessaOut?'Odessa is on the wall beside you with a crossbow from the armory, no dragon, no signet, nothing but nerve. She doesn’t miss.':'Odessa’s orange is above you, dropping on anything that gets too close, while Odessa yells encouragement and insults in equal measure.'}
+
+You hold. You hold for an hour that feels like a year.
+
+And then one of the dark figures walks right up to the gate, and Callum’s dragon goes to meet it, and the figure simply puts out a hand.`},c:[{t:'Move.',go:'c8_callum',fx:{grit:1}}]},
+c8_hunt:{ch:8,art:'battle',t:s=>{const D=dragonOf(s);const G=signetOf(s);return `You fly low and dark along the river, away from the fighting, looking for the one who isn’t fighting.
+
+You find him on a rock above the far bank. Tall, robed, watching the battle like a man watching a play. His skin is grey as ash, and the veins around his eyes are dark red, spreading like cracks in porcelain. Every wyvern in the sky turns when he turns.
+
+${G.battle}
+
+He looks up at you as you come in. He smiles.
+
+Then he turns his head toward the outpost, and something passes between him and one of the other dark figures, and that figure starts walking toward the gate, where Callum is holding the wall.
+
+He wants you to choose: him, or Callum.`},c:[
+ {t:'Callum. Now.',go:'c8_callum',fx:{heart:1}},
+ {t:'Him. End it here, and trust Callum to hold.',go:'c8_venin',fx:{courage:1,f:{skippedCallum:1,callumDied:1}}}]},
+c8_callum:{ch:8,art:'battle',t:s=>{const early=s.f.route==='wall'||s.f.route==='hunt';return early?`The dark figure at the gate puts out a hand, and Callum’s dragon staggers, and the grass, the stone, the very air around them starts to go grey.
+
+Callum is on his knees. He’s still swinging his sword. It doesn’t seem to matter.
+
+You’re close. You’re close enough to do something.`:`You come in low over the outpost and see it all at once: Callum’s dragon down in the yard, grey and unmoving. Callum on his knees beside it. A dark figure standing over him with one hand on his chest, and the life going out of him like water out of a cracked jar.
+
+You’re too far away. You’re *almost* too far away.`},c:s=>{const early=s.f.route==='wall'||s.f.route==='hunt';const G=signetOf(s);const c=[];
+ c.push({t:`Use your signet. ${G.saveHint}`,go:(early||s.f.signet==='heart')?'c8_saved':'c8_lost',tag:G.name});
+ if(s.f.venDagger)c.push({t:'Throw the dagger.',go:early?'c8_saved':'c8_lost',fx:{f:{threwDagger:1}},tag:'The dagger'});
+ c.push({t:`Send ${dragonOf(s).name} in, fire first, and pray.`,go:early&&s.rel.drag>=2?'c8_saved':'c8_lost'});
+ return c}},
+c8_saved:{ch:8,art:'battle',t:s=>{const G=signetOf(s);return `${s.f.threwDagger?'The dagger leaves your hand, turns once in the firelight, and buries itself in the dark figure’s chest. He looks down at it with an expression of pure astonishment. Then he crumbles, from the inside out, into something like ash.':G.saveWin}
+
+Callum is alive. Grey around the edges, shaking, but alive. He looks up at you and laughs, a cracked, disbelieving sound.
+
+“Don’t die,” he croaks. “It makes paperwork. I told you that.”${s.f.threwDagger?'\n\nYour dagger is gone. The one who sent the wyverns is still out there.':''}`},c:[{t:'Go after the one controlling the wyverns.',go:'c8_jack',fx:{callum:2,f:{callumLives:1}}}]},
+c8_lost:{ch:8,art:'battle',t:s=>`You do everything you can. You’re a heartbeat too late.
+
+The dark figure turns from Callum as you come in, and walks away into the smoke before you can reach him. Callum is lying in the yard beside his dragon. His eyes are open. He’s grey all the way through.
+
+You land. You kneel beside him. You can’t think of a single thing to do.
+
+${s.rel.callum>=3?'Somewhere, distantly, you remember him at formation on the first day. *Don’t die. It makes paperwork.* You want to laugh. You want to scream.':'He was hard and fair and he kept you alive all year, and you never told him so.'}
+
+*{n},* says ${dragonOf(s).name}, very gently, in your head. *I am sorry. But they are not finished. And neither are we.*`,c:[{t:'Get up.',go:'c8_jack',fx:{grit:1,f:{callumDied:1}}}]},
+c8_jack:{ch:8,art:'battle',t:s=>s.f.spared?`You’re in the air again when a wing of wyverns comes at you out of the smoke, six of them, too many, and you know with absolute clarity that you can’t take them all.
+
+And then a dragon you know comes up from below, fast and vicious, and tears into them from underneath. On its back, bloodied and grinning, is Jack Barlowe.
+
+“Go!” he roars at you. “I’ve got these!”
+
+You hesitate.
+
+“You let me up off that mat,” he shouts. “Nobody ever let me up off anything. Now we’re even. *Go!*”
+
+You go. Behind you, you hear him fighting, for a long time. And then you don’t hear him anymore.`:s.f.yieldJack?`You’re in the air again when a wing of wyverns comes at you out of the smoke, too many to take alone. Below, you see Barlowe’s dragon, and Barlowe on it, looking straight at you.
+
+He turns his dragon west, away from the fighting, and flies. He doesn’t look back.
+
+You take the wyverns alone. You come out the other side bleeding, and alive, and furious.`:`You’re in the air again when a wing of wyverns comes at you out of the smoke. ${s.f.killedJack?'For one strange moment, you think of Barlowe, and wonder if he would have flown to help you or away. You’ll never know.':''} ${dragonOf(s).name} doesn’t wait for you to decide. ${dragonOf(s).pr} goes through them like a storm.`,c:[{t:'Find the one controlling them.',go:'c8_venin',fx:s=>s.f.spared?{f:{jackDied:1}}:{}}]},
+c8_venin:{ch:8,art:'battle',t:s=>{const D=dragonOf(s);return `You find him where you knew he’d be: on the rock above the river, robed and grey-skinned and smiling, with the battle dying around him and the grass dead for a hundred paces in every direction.
+
+He watches you land. He doesn’t move.
+
+“A first-year,” he says. His voice is soft and pleasant and makes your skin crawl. “On a ${D.kind.split(' ')[0]}. How very young they send you now.”
+
+He lifts one hand, lazily, and you feel it: a pull, deep in your chest, as if something is trying to drag your life out through your ribs. ${D.name} roars in your head. The bond burns white-hot.
+
+You have one chance.`},c:s=>{const G=signetOf(s);const c=[];
+ if(s.f.venDagger&&!s.f.threwDagger)c.push({t:'The dagger. Get close enough, and drive it home.',go:'c8_win',fx:{courage:1,f:{veninDead:1}},tag:'The dagger'});
+ c.push({t:G.bossHint,go:'c8_win',fx:{f:{veninFled:1,usedSigBoss:1}},tag:G.name});
+ if(squadStrength(s)>=3&&(s.f.sorrelAlly||s.rel.odessa>=2||s.rel.brix>=2))c.push({t:'Call your squad. Whatever is left of them, all of them, together.',go:'c8_win',fx:{heart:1,f:{veninFled:1,squadCame:1}},tag:'Your squad'});
+ c.push({t:`Trust ${dragonOf(s).name}. Let ${dragonOf(s).obj} pour everything into the bond, and burn.`,go:'c8_win',fx:{f:{veninFled:1,dragonFire:1}}});
+ return c}},
+c8_win:{ch:8,art:'battle',t:s=>{const D=dragonOf(s),G=signetOf(s);return s.f.veninDead?`You run at him through the pull, with every step like wading through deep water, and he laughs at you right up until the moment the dagger goes in.
+
+Then he isn’t laughing. He looks down at the hilt, and up at you, and his face cracks, the grey skin splitting like old paint, and he comes apart into ash and is carried off on the wind.
+
+Across the river, every wyvern in the sky falls at once, like puppets with their strings cut.
+
+It’s over.`:`${s.f.squadCame?`They come. ${squadFlying(s)}, out of the smoke from every direction at once, and for one perfect moment the whole of First Squad, Tail Section is together in the same sky, and he isn’t smiling anymore.`:s.f.dragonFire?`${D.name} pours ${D.obj}self into the bond, and you pour yourself into ${D.obj}, and the fire that comes out of ${D.obj} is white instead of orange, and it doesn’t stop.`:G.bossWin}
+
+The pull in your chest snaps. He staggers. For the first time, he looks afraid.
+
+He doesn’t die. He steps back, and back again, and then he’s gone, into the dark across the river, and every wyvern still in the sky turns and follows him east.
+
+It isn’t a victory. But the outpost is still standing. And so are you.`},c:[{t:'Wait for the dawn.',go:'c8_dawn'}]},
+c8_dawn:{ch:8,art:'dawn',t:s=>{const lines=[];
+ lines.push('Dawn comes up grey and cold over Draithe.');
+ lines.push(s.f.callumLives?'Callum sits on the wall beside his dragon with a blanket around his shoulders, and when he sees you, he raises a hand.':'They bury Callum on the ridge, beside Commander Oswin, who died holding the gate.');
+ if(!s.f.callumDied)lines.push('Commander Oswin is dead. He died holding the gate with his old grey dragon, and he never once took his hand off his sword.');
+ if(s.f.jackDied)lines.push('They find Jack Barlowe’s dragon on the riverbank, curled around his body, refusing to let anyone near.');
+ lines.push(s.f.sorrelEnemy&&s.f.route!=='sky'?'Sorrel doesn’t come back from the river crossing. She held it alone for an hour, against six of them. Nobody was there with her.':s.f.sorrelEnemy?'Sorrel comes back from the river crossing torn and bleeding and alive. She walks past you without a word. But she stops, at the end, and looks back, and nods once.':'Sorrel comes back from the river crossing with her arm in a sling, and sits down next to you on the wall without a word, and leans her shoulder against yours.');
+ lines.push(s.f.odessaOut?'Odessa is alive, with a crossbow across her knees and a look in her eyes you’ve never seen before. “Next year,” she says, “I’m getting a dragon. And then I’m coming back here.”':'Odessa is alive, and so is Tamhra, and they’re both being insufferable about it.');
+ lines.push(s.f.brixHurt?'Brix is alive. He carried four children up the mountain road on his back, two at a time.':'Brix is alive, sitting with his back against Garrow’s enormous side, staring at the sunrise as if he’s never seen one before.');
+ return lines.join('\n\n')+`\n\nThe report from Draithe will reach Basgiath in three days. You already know what it will say: a gryphon raid, an outpost lost, brave riders fallen. Nothing about grey grass. Nothing about the truth.\n\nAnd you have to decide what you’re going to do about that.`},c:s=>{const c=[];
+ if(s.f.kept||(s.f.silent&&s.st.courage>=4)||s.f.redeemed)c.push({t:'Fly west with the wingleader’s riders, to the war that’s actually being fought.',go:'c8_epi',fx:{f:{ending:'rebel'}}});
+ c.push({t:'Go back to Basgiath. Tell the truth, quietly, to the people who’ll listen, and start building something.',go:'c8_epi',fx:{f:{ending:'quiet'}}},
+ {t:'Go back to Basgiath and do as you’re told. Some truths get people killed, and you’ve buried enough people.',go:'c8_epi',fx:{f:{ending:'loyal'}}});
+ return c}},
+c8_epi:{ch:8,art:'dawn',type:'end',final:true,next:null,t:s=>{const D=dragonOf(s);const end={rebel:`You fly west at dusk with the riders who know the truth, on a route that isn’t on any Basgiath map, toward a hidden city in the mountains of Tyrrendor that you’ll learn, in time, to call home.
+
+It isn’t safe. It will never be safe again. But for the first time since Conscription Day, you know exactly what you’re fighting for.`,quiet:`You go back to Basgiath. You sit in Battle Brief and listen to them lie about Draithe, and you don’t say a word.
+
+But that night, on the roof, you tell your squad everything. And the next week, they tell the people they trust. And the week after that, it’s twenty of you, and then forty, meeting in the old archive tower after curfew, with the windows covered.
+
+Basgiath is very good at keeping secrets. So, it turns out, are you.`,loyal:`You go back to Basgiath. You give your report, and it’s accepted, and filed, and sealed. The Commandant thanks you for your service. You’re commended for bravery at Draithe.
+
+You keep your head down. You keep your squad alive. You stop asking questions in Battle Brief.
+
+But some nights, you still dream of grey grass. And some nights, ${D.name} says, very quietly, in your head: *We will not be able to look away forever, you and I.*`}[s.f.ending];
+ const ez=s.f.together?`Ezra is ${s.f.ending==='rebel'?'flying beside you, because the moment he heard where you were going, he packed a bag':'waiting on the flight field when you land, and he doesn’t care at all who sees him kiss you'}. Kaedrith and ${D.name} pretend to be above it all. They are not.`:s.f.waiting?`Ezra is ${s.f.ending==='rebel'?'on the field before you leave. “You survived the year,” he says. “I said I’d wait. I lied. I’m coming with you.”':'on the flight field when you land. “You survived the year,” he says. “So. About that conversation.”'}`:s.rel.ezra>=2?'Ezra finds you on your first night back, and sits with you a long time, and doesn’t ask you to talk about it. Sometimes that’s everything.':'Ezra nods to you across the courtyard, the first morning back. Maybe, someday, you’ll go down to the kitchens again.';
+ const dogs=s.rel.ezra>=2||s.f.reconciled?`And Archie and Charlie${s.f.ending==='rebel'?', who refused absolutely to be left behind, ride the whole way in a basket strapped to Kaedrith’s saddle, beards blowing in the wind. Charlie loves it. Archie has opinions.':', who have apparently decided that the kitchens are not good enough for them anymore, move into your quarters without asking. Charlie sleeps on your feet. Archie sleeps on your pillow, because of course he does.'}`:`And somewhere down in the kitchens, two small bearded dogs are waiting by the hearth, the way they always are, for anyone who needs them.`;
+ return `${end}\n\n${ez}\n\n${dogs}\n\n*Well,* says ${D.name}, as the sun goes down. *You did not die. I suppose that means I chose well.*\n\nYou lean against ${D.pos} warm, enormous side, and smile.`}}
 };
 
 /* ---------------- engine ---------------- */
 const KEY='basgiath-save-v1';
-const fresh=()=>({v:1,name:'',at:'title',st:{courage:0,cunning:0,heart:0,grit:0},rel:{odessa:0,brix:0,sorrel:0,callum:0,ezra:0},f:{met:[]},look:{...DEFLOOK},last:[],hist:[]});
+const fresh=()=>({v:1,name:'',at:'title',st:{courage:0,cunning:0,heart:0,grit:0},rel:{odessa:0,brix:0,sorrel:0,callum:0,ezra:0,drag:0},f:{met:[]},look:{...DEFLOOK},last:[],hist:[]});
 let st=fresh();
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -990,8 +1812,8 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catc
 const save=()=>{if(st.at!=='title')store.set({...st,hist:st.hist.slice(-25)})};
 let curArt='';
 
-function setArt(k,sil){const L=sil?{...lk(),style:'bob',sil:true}:lk(),key=k+JSON.stringify(L);if(key!==curArt){curArt=key;$('art').innerHTML=ART[k](L)}}
-function chips(){return st.last.length?st.last.map(x=>`<span class="${/−|didn’t|won’t forgive/.test(x)?'down':''}">${esc(x)}</span>`).join(''):''}
+function setArt(k,sil){const L=sil?{...lk(),style:'bob',sil:true}:lk(),key=k+JSON.stringify(L)+(st.f&&st.f.dragon)+(st.at==='c8_epi');if(key!==curArt){curArt=key;$('art').innerHTML=ART[k](L)}}
+function chips(){return st.last.length?st.last.map(x=>`<span class="${/−|didn’t|won’t forgive|not impressed/.test(x)?'down':''}">${esc(x)}</span>`).join(''):''}
 
 let mode='';
 function render(){
@@ -999,6 +1821,7 @@ function render(){
   const sc=S[st.at];
   if(!sc){return title()}
   setArt(sc.art);
+  if(sc.on&&!st.f['on_'+st.at]){sc.on(st);st.f['on_'+st.at]=1;save()}
   fixMet();if(sc.meet){const m=new Set(st.f.met);sc.meet.forEach(k=>m.add(k));if(m.size!==st.f.met.length){st.f.met=[...m];save()}}
   $('chap').textContent=CHAP[sc.ch];
   $('hch').textContent=CHAP[sc.ch];
@@ -1034,10 +1857,11 @@ function rescuer(s){
 function pick(c,btn){
   if(busy)return;
   push();
-  const fx=c.fx||{},big=[],sub=[];
+  const fx=(typeof c.fx==='function'?c.fx(st):c.fx)||{},big=[],sub=[];
   for(const k in fx){
     if(k==='f'){Object.assign(st.f,fx.f);continue}
     if(STATS.includes(k)){st.st[k]+=fx[k];big.push({t:`${SNAME[k]} ${fx[k]>0?'+':'−'}${Math.abs(fx[k])}`,neg:fx[k]<0})}
+    else if(k==='drag'){st.rel.drag=(st.rel.drag||0)+fx[k];const D=dragonOf(st);sub.push({t:fx[k]>0?`${D.name} approves`:`${D.name} is not impressed`,neg:fx[k]<0})}
     else if(k in st.rel){st.rel[k]+=fx[k];sub.push({t:relMsg(PEOPLE[k].split(' ')[0],fx[k]),neg:fx[k]<0})}
   }
   st.last=[...big,...sub].map(x=>x.t);st.at=typeof c.go==='function'?c.go(st):c.go;save();
@@ -1084,6 +1908,32 @@ function storyLog(s){
   if(f.brixBoost)L.push('Brix boosted you over the last gap, and you pulled him up after.');
   if(f.kiss)L.push('You kissed Ezra Hale on the cheek. He walked into a rock.');
   if(f.distant)L.push('You kept Ezra at arm’s length.');
+  if(f.odessaOut)L.push('Odessa failed her Gauntlet retry and couldn’t go to the Threshing.');
+  else if(f.coached&&f.odessaFailed)L.push('You helped Odessa pass her Gauntlet retry.');
+  if(f.leftBoy)L.push('You walked away from a boy in the Threshing valley. He didn’t walk out.');
+  if(f.savedBoy)L.push('You saved a boy from Barlowe’s crew in the Threshing valley.');
+  if(f.dragon)L.push(`${dragonOf(s).name}, a ${dragonOf(s).kind}, chose you.`);
+  if(f.signet)L.push(`Your signet is ${signetOf(s).name}${f.sigHidden&&!f.sigExposed?', and almost no one knows.':f.sigExposed?', and now everyone knows.':'.'}`);
+  if(f.killedJack)L.push('You killed Jack Barlowe in a challenge.');
+  if(f.spared)L.push('You beat Jack Barlowe in a challenge, and let him live.');
+  if(f.yieldJack)L.push('You yielded to Jack Barlowe.');
+  if(f.together)L.push('You and Ezra found each other at the hot springs.');
+  if(f.waiting)L.push('You asked Ezra to wait until you’d survived the year.');
+  if(f.reconciled)L.push('You went back to the kitchens and found Ezra again.');
+  if(f.wonGames)L.push('Your squad won the war games.');
+  if(f.reportedEarly)L.push('You reported the marked riders to the Commandant.');
+  if(f.confronted)L.push('You confronted the wingleader in the archive tower.');
+  if(f.helpedFlier)L.push('You helped a wounded Poromish flier named Maren.');
+  if(f.killedFlier)L.push('You killed a Poromish flier who came to warn you.');
+  if(f.prisoner)L.push('You took a Poromish flier prisoner.');
+  if(f.kept)L.push('You learned the truth, and joined the riders who fight it.');
+  if(f.reported)L.push('You told Commander Oswin everything.');
+  if(f.villageWarned)L.push('The village at Draithe was warned in time.');
+  if(f.callumLives)L.push('You saved Callum at the gate.');
+  if(f.callumDied)L.push('Callum died at Draithe.');
+  if(f.jackDied)L.push('Jack Barlowe died covering your escape. You were even.');
+  if(f.veninDead)L.push('You killed a dark wielder with a dagger meant for exactly that.');
+  else if(f.veninFled)L.push('You drove the dark wielder back across the river.');
   return L;
 }
 function logHTML(){const L=storyLog(st);return L.length?`<ul class="log">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="note">Your story is just beginning.</p>'}
@@ -1091,12 +1941,13 @@ function top(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-moti
 function statsHTML(){return `<div class="stats">${STATS.map(k=>`<div class="stat"><b>${st.st[k]}</b>${SNAME[k]}<span>${SDESC[k]}</span><div class="bar"><i style="width:${Math.min(100,st.st[k]*12)}%"></i></div></div>`).join('')}</div>`}
 const FIRST={odessa:'line',sorrel:'line',brix:'form',ezra:'end1b',callum:'form'};
 function fixMet(){if(st.f.met)return;const O=Object.keys(S),i=O.indexOf(st.at);st.f.met=Object.keys(FIRST).filter(k=>i>=O.indexOf(FIRST[k]))}
-function relsHTML(){const m=st.f.met||[];const ks=Object.keys(PEOPLE).filter(k=>m.includes(k));if(!ks.length)return '<p class="note">You haven’t met anyone yet.</p>';return `<div class="rels">${ks.map(k=>`<div class="rel"><span><b>${PEOPLE[k]}</b><br><small class="note">${PDESC[k]}</small></span><em>${relWord(st.rel[k])}</em></div>`).join('')}</div>`}
+function relsHTML(){const m=st.f.met||[];const ks=Object.keys(PEOPLE).filter(k=>m.includes(k));if(!ks.length)return '<p class="note">You haven’t met anyone yet.</p>';return `<div class="rels">${st.f.dragon?(()=>{const D=dragonOf(st),v=st.rel.drag||0;return `<div class="rel"><span><b>${esc(D.name)}</b><br><small class="note">your dragon, a ${esc(D.kind)}</small></span><em>${v<0?'Tolerates you':v<2?'Bonded to you':'Would burn the world for you'}</em></div>`})():''}${ks.map(k=>`<div class="rel"><span><b>${PEOPLE[k]}</b><br><small class="note">${PDESC[k]}</small></span><em>${k==='callum'&&st.f.callumDied?'Fell at Draithe':k==='jack'&&st.f.jackDied?'Fell at Draithe':relWord(st.rel[k])}</em></div>`).join('')}</div>`}
 function summary(sc){
   const done=sc.ch;
+  if(sc.final){const E={rebel:'Ending: Toward the Real War',quiet:'Ending: The Quiet Rebellion',loyal:'Ending: The Lie Holds'}[st.f.ending]||'';
+    return `<h2>The End</h2><p class="chap">${esc(E)}</p><h3>Your story</h3>${logHTML()}${statsHTML()}<h3>Your squad</h3>${relsHTML()}<p class="note">There are three endings, four dragons, four signets, and a lot of different ways to get there. Who lives, who stands beside you, and who you become all change with your choices.</p><button class="ch primary" id="endTitle">Back to the title screen</button>`}
   return `<h3>Chapter ${done} complete</h3><h3>Your story so far</h3>${logHTML()}${statsHTML()}<h3>Your squad</h3>${relsHTML()}`+
-   (sc.next?`<button class="ch primary" id="endGo">Begin ${esc(CHAP[done+1])}</button>`:
-   `<h3>Chapter 4: The Threshing</h3><p class="note">Coming soon. Your progress is saved, and your choices so far will decide which dragon comes for you.</p><button class="ch" id="endTitle">Back to the title screen</button>`);
+   `<button class="ch primary" id="endGo">Begin ${esc(CHAP[done+1])}</button>`;
 }
 function bindEnd(sc){
   if($('endGo'))$('endGo').onclick=()=>{push();st.last=[];st.at=sc.next;save();render();top()};
@@ -1128,7 +1979,7 @@ function title(){
   $('chap').textContent='';$('echo').innerHTML='';$('hch').textContent='A first year in the Riders Quadrant';
   const sv=store.get();
   const can=sv&&sv.at&&sv.at!=='title'&&S[sv.at];
-  $('text').innerHTML=`<h2>Basgiath</h2><p>Every rider in Navarre once climbed the tower on Conscription Day and walked the parapet in the rain. Today it’s your turn.</p><p class="note">A story where your choices shape who you become, who stands beside you, and which dragon chooses you. You never need quick reflexes: just read and choose. Chapters 1 to 3 are ready. Your progress saves on this device.</p>`;
+  $('text').innerHTML=`<h2>Basgiath</h2><p>Every rider in Navarre once climbed the tower on Conscription Day and walked the parapet in the rain. Today it’s your turn.</p><p class="note">A story where your choices shape who you become, who stands beside you, and which dragon chooses you. You never need quick reflexes: just read and choose. The whole story takes about two hours, and your progress saves on this device, so you can stop and pick up anytime.</p>`;
   $('choices').innerHTML=(can?`<button class="ch primary" id="tCont">Continue as ${esc(sv.name)}: ${esc(CHAP[S[sv.at].ch])}</button>`:'')+`<button class="ch ${can?'':'primary'}" id="tNew">${can?'Start a new story':'Begin'}</button>`;
   if(can)$('tCont').onclick=()=>{st={...fresh(),...sv};render();top()};
   $('tNew').onclick=()=>{if(can&&!$('tNew').dataset.sure){$('tNew').dataset.sure=1;$('tNew').innerHTML='Tap again to start over (your current story will be replaced)';return}st=fresh();st.at='name';mode='create';render();top()};
@@ -1141,7 +1992,7 @@ $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('bJ').onclick=()=>{
   if(st.at==='title'||mode==='create'){sheet(`<h2>Journal</h2><p class="note">Your journal fills in once your story begins.</p><button class="hb" id="sheetX">Close</button>`);return}
-  sheet(`<div class="jhead"><svg class="pf" viewBox="0 0 200 220" aria-hidden="true">${portraitG(lk())}</svg><div><h2>${esc(st.name)}’s journal</h2><p class="note">${st.f.home?`Cadet from ${esc(st.f.home)}. `:''}Fourth Wing, Tail Section, First Squad.</p></div></div><h3>Your story so far</h3>${logHTML()}<h3>Who you are becoming</h3>${statsHTML()}<p class="note">Some choices need a stat to be high enough. There’s always another way through, so a low stat never stops your story.</p><h3>Your squad</h3>${relsHTML()}<button class="hb" id="sheetX">Close</button>`)};
+  sheet(`<div class="jhead"><svg class="pf" viewBox="0 0 200 220" aria-hidden="true">${portraitG(lk())}</svg><div><h2>${esc(st.name)}’s journal</h2><p class="note">${st.f.home?`Cadet from ${esc(st.f.home)}. `:''}Fourth Wing, Tail Section, First Squad.</p></div></div>${st.f.dragon?`<h3>Your dragon</h3><p>${esc(dragonOf(st).name)}, a ${esc(dragonOf(st).kind)}.${st.f.signet?` Your signet: ${esc(signetOf(st).name)}.`:''}</p>`:''}<h3>Your story so far</h3>${logHTML()}<h3>Who you are becoming</h3>${statsHTML()}<p class="note">Some choices need a stat to be high enough. There’s always another way through, so a low stat never stops your story.</p><h3>Your squad</h3>${relsHTML()}<button class="hb" id="sheetX">Close</button>`)};
 $('bA').onclick=()=>{document.body.classList.toggle('big');try{localStorage.setItem(KEY+'-big',document.body.classList.contains('big')?'1':'')}catch(e){}};
 try{if(localStorage.getItem(KEY+'-big'))document.body.classList.add('big')}catch(e){}
 $('bM').onclick=()=>{
