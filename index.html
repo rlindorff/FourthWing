@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Alegreya,
 body.big{--fs:22px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{display:flex;align-items:center;gap:8px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));background:var(--deep);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header{display:flex;align-items:center;gap:8px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--deep);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header h1{font:800 17px/1.1 Cinzel,serif;letter-spacing:.04em;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header h1 small{font:600 13px Alegreya,serif;letter-spacing:0;color:var(--dim);margin-left:8px}
 .hb{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#1a2827;font-size:15px}
@@ -73,7 +73,15 @@ h3{font:600 17px Cinzel,serif;color:var(--gold);margin:18px 0 4px}
 @keyframes fall{from{transform:translate(0,-60px)}to{transform:translate(-20px,0)}}
 .glide{animation:glide 9s ease-in-out infinite alternate}
 @keyframes glide{from{transform:translate(-30px,8px)}to{transform:translate(30px,-6px)}}
-@media(prefers-reduced-motion:reduce){.rain,.glide{animation:none}}
+.ch.fade{opacity:0;transition:opacity .25s;pointer-events:none}
+.ch.burst{position:relative;justify-content:center;text-align:center;min-height:96px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 50%,#4a3418,#1a2423 75%);overflow:visible;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.bx b{display:block;font:800 clamp(24px,5vw,32px)/1.1 Cinzel,serif;color:var(--gold)}
+.bx small{display:block;font-size:17px;color:#f3c7a8;margin-top:6px}
+.bx .tap{font-size:13px;color:var(--dim);margin-top:8px}
+.sp{position:absolute;left:50%;top:50%;width:12px;height:3px;margin:-1px 0 0 -6px;border-radius:3px;background:var(--gold);opacity:0;animation:spark .8s ease-out forwards}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes spark{0%{opacity:1;transform:rotate(var(--a)) translateX(20px)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
+@media(prefers-reduced-motion:reduce){.rain,.glide,.ch.burst{animation:none}.sp{display:none}}
 @media(max-width:500px){header h1 small{display:none}.hb{padding:0 9px}}
 </style>
 </head>
@@ -193,7 +201,7 @@ Your pack is heavy on your shoulders, but you’ve kept one thing out of it, clo
  {t:'A dagger, honed the night before until it could split a hair.',go:'line',fx:{grit:1,f:{item:'dagger'}}},
  {t:'A map of the parapet that your cousin drew from memory, every crack marked.',go:'line',fx:{cunning:1,f:{item:'map'}}},
  {t:'A letter from home, folded small, that you haven’t let yourself read yet.',go:'line',fx:{heart:1,f:{item:'letter'}}}]},
-line:{ch:1,art:'tower',t:`“Ginger?”
+line:{ch:1,art:'tower',meet:['odessa','sorrel'],t:`“Ginger?”
 
 The girl behind you is holding out a knob of it. She’s freckled, soaked to the skin, and grinning the way people do when they’re terrified.
 
@@ -244,7 +252,7 @@ Behind you, people start to shout.`,c:[
  {t:'Climb up beside him and talk him through it, one step at a time.',go:'stairs_a',fx:{heart:1,brix:2,f:{brix:1}}},
  {t:'Tell him the truth: the stairs go one way now. The only way out is across.',go:'stairs_b',fx:{grit:1,brix:1,f:{brix:1}}},
  {t:'Squeeze past. You can’t carry anyone today, not even yourself.',go:'stairs_c',fx:{cunning:1}}]},
-stairs_a:{ch:1,art:'tower',t:`You climb up next to him. “Hey. What’s your name?”
+stairs_a:{ch:1,art:'tower',meet:['brix'],t:`You climb up next to him. “Hey. What’s your name?”
 
 “Brix.” His voice cracks. “Halloway.”
 
@@ -253,11 +261,11 @@ stairs_a:{ch:1,art:'tower',t:`You climb up next to him. “Hey. What’s your na
 It takes eleven steps, a lot of shouting from below, and one moment where you think he’s going to be sick on your boots. But when he reaches the landing, he looks down at you with something like awe.
 
 “Thank you,” he says. “I won’t forget that.”`,c:[{t:'Step out onto the top of the tower.',go:'top'}]},
-stairs_b:{ch:1,art:'tower',t:`“There’s no going back down,” you tell him. “You know that. They won’t let you. So you can stand here until someone pushes you, or you can walk out there on your own feet.”
+stairs_b:{ch:1,art:'tower',meet:['brix'],t:`“There’s no going back down,” you tell him. “You know that. They won’t let you. So you can stand here until someone pushes you, or you can walk out there on your own feet.”
 
 He stares at you. For a second, you think you’ve broken him.
 
-Then his jaw sets. “On my own feet,” he repeats.
+Then his jaw sets. “On my own feet,” he repeats. “I’m Brix, by the way. Halloway.”
 
 “On your own feet.”
 
@@ -366,7 +374,7 @@ He glances up from the roll, and his grey eyes go straight to your ${s.f.scar?'t
  {t:'“Is there an easy way? Nobody told me.”',go:'end1b',fx:{heart:1,ezra:1,f:{ezraMeet:'joke'}}},
  {t:'“I got here. That’s the only way that counts.”',go:'end1b',fx:{grit:1,ezra:1,f:{ezraMeet:'grit'}}},
  {t:'“And you are?”',go:'end1b',fx:{courage:1,ezra:1,f:{ezraMeet:'name'}}}]},
-end1b:{ch:1,art:'court',t:s=>`${({joke:'He laughs, a real one, surprised out of him. “Fair. Nobody told me either.” He taps the roll with his pen. “Ezra Hale. Second-year, Claw Section. If you need anything, I’m the one who’ll pretend not to have seen you in the kitchens after curfew.”',grit:'Something in his face shifts, like you’ve said the password to a door he didn’t know was there. “Yeah,” he says quietly. “It is.” He holds out an ink-stained hand. “Ezra Hale. Second-year, Claw Section. Welcome to the Quadrant.”',name:'He blinks, then grins, slow and a little crooked. “Ezra Hale. Second-year, Claw Section. Most first-years don’t ask. They’re too busy throwing up.” He looks at you a beat longer than strictly necessary. “I’ll remember you.”'})[s.f.ezraMeet]}
+end1b:{ch:1,art:'court',meet:['ezra'],t:s=>`${({joke:'He laughs, a real one, surprised out of him. “Fair. Nobody told me either.” He taps the roll with his pen. “Ezra Hale. Second-year, Claw Section. If you need anything, I’m the one who’ll pretend not to have seen you in the kitchens after curfew.”',grit:'Something in his face shifts, like you’ve said the password to a door he didn’t know was there. “Yeah,” he says quietly. “It is.” He holds out an ink-stained hand. “Ezra Hale. Second-year, Claw Section. Welcome to the Quadrant.”',name:'He blinks, then grins, slow and a little crooked. “Ezra Hale. Second-year, Claw Section. Most first-years don’t ask. They’re too busy throwing up.” He looks at you a beat longer than strictly necessary. “I’ll remember you.”'})[s.f.ezraMeet]}
 
 “Next!” someone shouts from the wall, and he turns back to the roll. You move off with your heart doing something stupid that you decide to blame on the parapet.
 
@@ -377,7 +385,7 @@ ${s.f.scar?'You wrap your torn palms in a strip of your shirt. ':''}Then Odessa 
 ${s.f.brix?'A few minutes later, Brix steps off the parapet. He walks straight to you and, without a word, lifts you clean off your feet in a hug. “On my own feet,” he says. Then he sets you down, embarrassed, and goes to be sick behind a pillar.':'A few minutes later, the big grey-faced boy from the stairs makes it across, shaking. He doesn’t look at you.'}
 
 Sorrel Vance is already there, of course. She crossed like it was a garden path. She doesn’t say anything, but you catch her noticing you.`,c:[{t:'Go to formation.',go:'form'}]},
-form:{ch:1,art:'court',t:`By afternoon, the survivors stand in rows in the courtyard, soaked and silent. Fewer than came up the stairs this morning. Nobody says the number out loud.
+form:{ch:1,art:'court',meet:['callum','brix'],t:`By afternoon, the survivors stand in rows in the courtyard, soaked and silent. Fewer than came up the stairs this morning. Nobody says the number out loud.
 
 The wingleaders walk the lines. The one in front of Fourth Wing is tall and dark-haired, with a scar through one eyebrow and a pattern of black markings winding up his neck and down his arms, the rebellion relic. Shadows seem to lean toward him when he moves.
 
@@ -713,7 +721,7 @@ And one of them, you think, has already started watching.`}
 
 /* ---------------- engine ---------------- */
 const KEY='basgiath-save-v1';
-const fresh=()=>({v:1,name:'',at:'title',st:{courage:0,cunning:0,heart:0,grit:0},rel:{odessa:0,brix:0,sorrel:0,callum:0,ezra:0},f:{},last:[],hist:[]});
+const fresh=()=>({v:1,name:'',at:'title',st:{courage:0,cunning:0,heart:0,grit:0},rel:{odessa:0,brix:0,sorrel:0,callum:0,ezra:0},f:{met:[]},last:[],hist:[]});
 let st=fresh();
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -730,6 +738,7 @@ function render(){
   const sc=S[st.at];
   if(!sc){return title()}
   setArt(sc.art);
+  fixMet();if(sc.meet){const m=new Set(st.f.met);sc.meet.forEach(k=>m.add(k));if(m.size!==st.f.met.length){st.f.met=[...m];save()}}
   $('chap').textContent=CHAP[sc.ch];
   $('hch').textContent=CHAP[sc.ch];
   $('echo').innerHTML=chips();
@@ -750,22 +759,37 @@ function render(){
     const tag=c.tag?c.tag:rq.length?rq.map(([k,v])=>`${SNAME[k]} ${v}`).join(', '):'';
     const why=!ok?`<span class="why">Needs ${rq.map(([k,v])=>`${SNAME[k]} ${v}`).join(', ')}; you have ${rq.map(([k])=>st.st[k]).join(', ')}</span>`:'';
     return `<button class="ch" data-i="${i}"${ok?'':' disabled'}>${tag?`<span class="tag">${esc(tag)}</span>`:''}<span>${fmt(c.t)}${why}</span></button>`}).join('');
-  box.querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(cs[+b.dataset.i]));
+  box.querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(cs[+b.dataset.i],b));
 }
 function push(){st.hist.push(JSON.stringify({...st,hist:[]}));if(st.hist.length>30)st.hist.shift()}
-function pick(c){
+let busy=false;
+const relMsg=(nm,v)=>v<0?`${nm} didn’t like that`:v>=2?`${nm} won’t forget that`:`${nm} will remember that`;
+function pick(c,btn){
+  if(busy)return;
   push();
-  const fx=c.fx||{},msg=[];
+  const fx=c.fx||{},big=[],sub=[];
   for(const k in fx){
     if(k==='f'){Object.assign(st.f,fx.f);continue}
-    if(STATS.includes(k)){st.st[k]+=fx[k];msg.push(`${SNAME[k]} ${fx[k]>0?'+':''}${fx[k]}`)}
-    else if(k in st.rel){st.rel[k]+=fx[k];const nm=PEOPLE[k].split(' ')[0];msg.push(fx[k]>0?`${nm} will remember that`:`${nm} didn’t like that`)}
+    if(STATS.includes(k)){st.st[k]+=fx[k];big.push(`${SNAME[k]} ${fx[k]>0?'+':''}${fx[k]}`)}
+    else if(k in st.rel){st.rel[k]+=fx[k];sub.push(relMsg(PEOPLE[k].split(' ')[0],fx[k]))}
   }
-  st.last=msg;st.at=c.go;save();render();top();
+  st.last=[...big,...sub];st.at=c.go;save();
+  const go=()=>{busy=false;render();top()};
+  if(!btn||(!big.length&&!sub.length))return go();
+  busy=true;
+  const head=big.length?big.join(' · '):sub.shift();
+  document.querySelectorAll('#choices .ch').forEach(b=>{if(b!==btn)b.classList.add('fade')});
+  btn.classList.add('burst');btn.disabled=false;
+  btn.innerHTML=`<span class="bx"><b>${esc(head)}</b>${sub.map(x=>`<small>${esc(x)}</small>`).join('')}<small class="tap">Tap to continue</small></span>`+
+    Array.from({length:12},(_,i)=>`<i class="sp" style="--a:${i*30}deg;--d:${90+(i%3)*30}px"></i>`).join('');
+  const t=setTimeout(go,2200);
+  btn.onclick=()=>{clearTimeout(t);go()};
 }
 function top(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function statsHTML(){return `<div class="stats">${STATS.map(k=>`<div class="stat"><b>${st.st[k]}</b>${SNAME[k]}<span>${SDESC[k]}</span><div class="bar"><i style="width:${Math.min(100,st.st[k]*12)}%"></i></div></div>`).join('')}</div>`}
-function relsHTML(){return `<div class="rels">${Object.keys(PEOPLE).map(k=>`<div class="rel"><span><b>${PEOPLE[k]}</b><br><small class="note">${PDESC[k]}</small></span><em>${relWord(st.rel[k])}</em></div>`).join('')}</div>`}
+const FIRST={odessa:'line',sorrel:'line',brix:'form',ezra:'end1b',callum:'form'};
+function fixMet(){if(st.f.met)return;const O=Object.keys(S),i=O.indexOf(st.at);st.f.met=Object.keys(FIRST).filter(k=>i>=O.indexOf(FIRST[k]))}
+function relsHTML(){const m=st.f.met||[];const ks=Object.keys(PEOPLE).filter(k=>m.includes(k));if(!ks.length)return '<p class="note">You haven’t met anyone yet.</p>';return `<div class="rels">${ks.map(k=>`<div class="rel"><span><b>${PEOPLE[k]}</b><br><small class="note">${PDESC[k]}</small></span><em>${relWord(st.rel[k])}</em></div>`).join('')}</div>`}
 function summary(sc){
   const done=sc.ch;
   return `<h3>Chapter ${done} complete</h3>${statsHTML()}<h3>Your squad</h3>${relsHTML()}`+
@@ -788,7 +812,7 @@ function title(){
 }
 
 /* ---------------- sheets ---------------- */
-function sheet(html){$('sheetIn').innerHTML=html;$('sheet').classList.add('on');const x=$('sheetX');if(x){x.onclick=close;x.focus()}}
+function sheet(html){$('sheetIn').innerHTML=html;$('sheet').classList.add('on');$('sheetIn').scrollTop=0;const x=$('sheetX');if(x){x.onclick=close;x.focus({preventScroll:true})}}
 function close(){$('sheet').classList.remove('on')}
 $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
