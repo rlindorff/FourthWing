@@ -1,6 +1,6 @@
 // Offline support. The page itself is fetched fresh when online (so new
 // chapters arrive), and falls back to the saved copy when offline.
-const CACHE = 'basgiath-v4';
+const CACHE = 'basgiath-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

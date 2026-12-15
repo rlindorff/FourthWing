@@ -77,6 +77,9 @@ h3{font:600 17px Cinzel,serif;color:var(--gold);margin:18px 0 4px}
 .ch.burst{position:relative;justify-content:center;text-align:center;min-height:96px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 50%,#4a3418,#1a2423 75%);overflow:visible;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .bx b{display:block;font:800 clamp(24px,5vw,32px)/1.1 Cinzel,serif;color:var(--gold)}
 .bx small{display:block;font-size:17px;color:#f3c7a8;margin-top:6px}
+.bx .down{color:#ff8f7a}.ch.burst.neg{border-color:#c2362b;background:radial-gradient(circle at 50% 50%,#3d1814,#1a2423 75%)}.ch.burst.neg .sp{background:#c2362b}
+.log{margin:6px 0 14px;padding-left:20px}.log li{margin:4px 0}
+.echo span.down{background:#3d1814;border-color:#7a2a20;color:#ff9f8a}
 .bx .tap{font-size:13px;color:var(--dim);margin-top:8px}
 .sp{position:absolute;left:50%;top:50%;width:12px;height:3px;margin:-1px 0 0 -6px;border-radius:3px;background:var(--gold);opacity:0;animation:spark .8s ease-out forwards}
 @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
@@ -334,7 +337,7 @@ The boy two steps above you is enormous. {brixH} He’s broad as a door, with a 
 Behind you, people start to shout.`,c:[
  {t:'Climb up beside him and talk him through it, one step at a time.',go:'stairs_a',fx:{heart:1,brix:2,f:{brix:1}}},
  {t:'Tell him the truth: the stairs go one way now. The only way out is across.',go:'stairs_b',fx:{grit:1,brix:1,f:{brix:1}}},
- {t:'Squeeze past. You can’t carry anyone today, not even yourself.',go:'stairs_c',fx:{cunning:1}}]},
+ {t:'Squeeze past. You can’t carry anyone today, not even yourself.',go:'stairs_c',fx:{cunning:1,heart:-1,brix:-2,f:{abandonedBrix:1}}}]},
 stairs_a:{ch:1,art:'tower',meet:['brix'],t:`You climb up next to him. “Hey. What’s your name?”
 
 “Brix.” His voice cracks. “Halloway.”
@@ -403,7 +406,7 @@ There’s no time to think. Your body decides for you.`,c:[
  {t:'Don’t fight it. Drop low and move *with* the wind, three quick steps.',go:'mid_ok',req:{courage:2}},
  {t:'Find the dry stone you’ve been watching and put your weight there.',go:'mid_ok',req:{cunning:2}},
  {t:'Crouch, grip the edge with both hands, and wait it out.',go:'mid_ok',req:{grit:2}},
- {t:'Throw yourself flat against the stone and hold on with everything.',go:'mid_scrape',fx:{grit:1,f:{scar:1}}}]},
+ {t:'Throw yourself flat against the stone and hold on with everything.',go:'mid_scrape',fx:{grit:1,courage:-1,f:{scar:1}}}]},
 mid_ok:{ch:1,art:'parapet',t:`And it works.
 
 Your foot comes down on solid stone. The gust passes. You’re still here, still breathing, still on the wall, and the far end is closer than the start.
@@ -427,7 +430,7 @@ You glance back. A big blond cadet is coming up the wall at a near run, with a h
 Someone near the end of the wall says his name like a warning: *Barlowe.*`,c:[
  {t:'Drop into a crouch at the last moment, so he has to stop or go over you.',go:'jack_a',fx:{cunning:1,f:{jack:1}}},
  {t:'Turn and face him. Plant your feet. Let him try.',go:'jack_b',fx:{courage:1,f:{jack:2}}},
- {t:'Don’t give him the chance. Run the last stretch.',go:'jack_c',fx:{grit:1}}]},
+ {t:'Don’t give him the chance. Run the last stretch.',go:'jack_c',fx:{grit:1,f:{jack:0}}}]},
 jack_a:{ch:1,art:'parapet',t:`You drop.
 
 He has to pull up short or pitch himself into the gorge over your back, and for a moment, he wobbles, arms wide, face white. Then he catches himself.
@@ -494,7 +497,7 @@ That night, in a narrow bunk in a stone room that smells like wet wool, you lie 
 
 You walked the parapet. You’re still here.`},
 
-c2:{ch:2,art:'court',t:`Three weeks in, you know these things for certain:
+c2:{ch:2,art:'court',t:s=>`Three weeks in, you know these things for certain:
 
 Your body hurts in places you didn’t know had muscles. The food is terrible, and you would fight someone for it. Odessa snores like a dragon with a head cold. Your blacks finally feel like yours: {outfitDesc}. And every morning, before the sun is properly up, the Quadrant stands in formation and listens to the death roll.
 
@@ -502,18 +505,39 @@ This morning, the list is short. Only three names.
 
 The second belongs to a boy from your section. You shared a table with him at supper. He laughed at Odessa’s jokes. A challenge on the mat, someone whispers. It went too far.
 
-Beside you, Brix makes a sound like something tearing.`,c:[
- {t:'Shift closer, until your shoulder is against Brix’s arm. Stay there.',go:'mat',fx:{heart:1,brix:1}},
+${s.f.abandonedBrix?'Brix is standing at the far end of the row, as far from you as he can get. He hasn’t said a word to you since the stairs. When the name is read, he makes a sound like something tearing, and nobody moves to stand with him.':'Beside you, Brix makes a sound like something tearing.'}`,c:s=>[
+ s.f.abandonedBrix
+  ?{t:'Walk down the row and stand next to Brix anyway. He can move away if he wants.',go:'c2_brix',fx:{heart:1,brix:2,f:{mending:1}}}
+  :{t:'Shift closer, until your shoulder is against Brix’s arm. Stay there.',go:'mat',fx:{heart:1,brix:1}},
  {t:'Memorize the name. Say it once under your breath. Someone should remember him.',go:'mat',fx:{grit:1,f:{remembered:1}}},
- {t:'After formation, quietly ask Callum who issued the challenge.',go:'c2_ask',fx:{cunning:1,callum:1}}]},
-c2_ask:{ch:2,art:'court',t:`Callum looks at you for a long moment before answering.
+ {t:'After formation, quietly ask Callum who issued the challenge.',go:'c2_ask',fx:{cunning:1,callum:1,f:{knowsJack:1}}}]},
+c2_brix:{ch:2,art:'court',t:`You walk the length of the row and stop beside him.
 
-“Barlowe,” he says finally. “It was legal. Everything that bastard does is technically legal.” He glances at your face. “Don’t go looking for him. You’ll lose. Get stronger first.”
+He stiffens. For a long moment, you think he’s going to step away. Everyone would understand if he did.
 
-“And then?”
+He doesn’t. When the roll is over, he says, without looking at you, “You left me on the stairs.”
 
-“And then,” says Callum, “we’ll see.”`,c:[{t:'Head to the mat.',go:'mat'}]},
-mat:{ch:2,art:'mat',t:`Professor Emetterio runs the mat like a man who has buried a lot of students and would prefer not to bury more. He pairs you off with a flick of two fingers.
+“I know.”
+
+“Why are you here now?”
+
+You don’t have a good answer. You stay anyway. After a while, his shoulders come down a little.`,c:[{t:'Head to the mat.',go:'mat'}]},
+c2_ask:{ch:2,art:'court',t:s=>`Callum looks at you for a long moment before answering.
+
+“Barlowe,” he says finally. “It was legal. Everything that bastard does is technically legal.” He glances at your face. ${s.f.jack===2?'“And he’s been asking about you. By name. Whatever you did on that wall, he hasn’t forgotten it.”':'“Don’t go looking for him. You’ll lose.”'}
+
+“So what do I do?”
+
+“Get stronger,” says Callum. “And never walk the back stairs alone after dark.”`,c:[{t:'Head to the mat.',go:'mat'}]},
+mat:{ch:2,art:'mat',t:s=>s.rel.sorrel<0?`The mat is crowded this morning, and it goes quiet when Sorrel Vance steps into the ring and points at you.
+
+“I challenge {n},” she says, clear enough for the whole room to hear.
+
+This isn’t practice. Under the Codex, a challenge ends when someone yields or can’t continue, and Professor Emetterio won’t stop it a moment sooner. You made an enemy in the line on Conscription Day. This is what that costs.
+
+She circles you with that same loose, ready balance you saw at the tower. Her first strike rattles your teeth.
+
+“Yield whenever you like,” she says. “Everyone will see you do it.”`:`Professor Emetterio runs the mat like a man who has buried a lot of students and would prefer not to bury more. He pairs you off with a flick of two fingers.
 
 You. Sorrel Vance.
 
@@ -521,12 +545,15 @@ Of course.
 
 She circles you with that same loose, ready balance you saw at the tower. When she moves, it’s fast, and her first strike rattles your teeth. She’s been doing this since she could walk.
 
-“Yield whenever you like,” she says, not even breathing hard.`,c:[
- {t:'Feint left, then sweep her ankle when she commits.',go:'mat_win',req:{cunning:2}},
- {t:'Take the next hit on purpose, and trap her wrist when she lands it.',go:'mat_win',req:{grit:2}},
- {t:'Close the distance before she expects it. Go through her, not around.',go:'mat_win',req:{courage:3}},
- {t:'Tap the mat. There’s no shame in living to learn her tricks.',go:'mat_tap',fx:{heart:1}}]},
-mat_win:{ch:2,art:'mat',t:`It shouldn’t work. It *works*.
+“Yield whenever you like,” she says, not even breathing hard.`,c:s=>{const ch=s.rel.sorrel<0,c=[
+ {t:'Feint left, then sweep her ankle when she commits.',go:'mat_win',req:{cunning:2},fx:{courage:1,sorrel:ch?2:1,f:{beatSorrel:1,challenge:ch?1:0}}},
+ {t:'Take the next hit on purpose, and trap her wrist when she lands it.',go:'mat_win',req:{grit:2},fx:{grit:1,sorrel:ch?2:1,f:{beatSorrel:1,challenge:ch?1:0}}},
+ {t:'Close the distance before she expects it. Go through her, not around.',go:'mat_win',req:{courage:3},fx:{courage:1,sorrel:ch?2:1,f:{beatSorrel:1,challenge:ch?1:0}}},
+ ch?{t:'Tap the mat. Swallow your pride and walk away in one piece.',go:'mat_tap',fx:{courage:-1,sorrel:-1,f:{yielded:1}}}
+   :{t:'Tap the mat. There’s no shame in living to learn her tricks.',go:'mat_tap',fx:{cunning:1}}];
+ if(ch)c.push({t:'Refuse to yield, no matter what she does to you.',go:'mat_hurt',fx:{grit:1,courage:1,sorrel:1,f:{hurt:'shoulder'}}});
+ return c}},
+mat_win:{ch:2,art:'mat',t:s=>!s.f.challenge?`It shouldn’t work. It *works*.
 
 Sorrel hits the mat flat on her back with a look of pure astonishment, and for a second, the entire room goes quiet.
 
@@ -534,8 +561,22 @@ Then she starts to laugh, a short, surprised bark. She takes the hand you offer 
 
 “Again,” she says. She beats you the next three times running. But she doesn’t look at you like you’re furniture anymore.
 
-Emetterio, passing, grunts: “Better.” From him, it’s a parade.`,c:[{t:'Limp to Battle Brief.',go:'brief',fx:{courage:1,sorrel:1,f:{beatSorrel:1}}}]},
-mat_tap:{ch:2,art:'mat',t:`You tap. She lets go instantly, which surprises you.
+Emetterio, passing, grunts: “Better.” From him, it’s a parade.`:`It shouldn’t work. It *works*.
+
+Sorrel hits the mat flat on her back, and the whole room erupts. A formal challenge, called in front of half of Fourth Wing, and the girl from the rider family is the one staring at the ceiling.
+
+She gets up slowly. For a moment, you think she’s going to come at you again.
+
+Instead she looks at you, really looks, like she’s seeing you for the first time. “Fine,” she says. “You’ve made your point.”
+
+Emetterio, passing, grunts: “Better.” From him, it’s a parade.`,c:[{t:'Limp to Battle Brief.',go:'brief'}]},
+mat_tap:{ch:2,art:'mat',t:s=>s.f.yielded?`You tap.
+
+Sorrel lets go and steps back, and somebody near the wall laughs. Then somebody else does. By lunch, half of Fourth Wing knows that {n} yielded to Vance in under a minute.
+
+Emetterio finds you afterward. “Yielding kept your arm attached,” he says. “That counts for something. It doesn’t count for much out there.” He looks at you hard. “Get better.”
+
+Across the hall, Sorrel doesn’t even look at you. That’s somehow worse.`:`You tap. She lets go instantly, which surprises you.
 
 Emetterio crouches beside you while you get your breath. “That was the right call,” he says quietly. “Riders who don’t know when to yield on the mat don’t live long enough to learn anything. You watched her the whole time. What did you see?”
 
@@ -543,7 +584,24 @@ You tell him: the way she drops her left shoulder before she strikes.
 
 He nods slowly. “Good. Next time, use it.”
 
-Across the mat, Sorrel is watching you with a slight frown, as if you’re a puzzle she didn’t expect.`,c:[{t:'Head to Battle Brief.',go:'brief',fx:{cunning:1}}]},
+Across the mat, Sorrel is watching you with a slight frown, as if you’re a puzzle she didn’t expect.`,c:[{t:'Head to Battle Brief.',go:'brief'}]},
+mat_hurt:{ch:2,art:'mat',t:`She gets your arm behind your back and leans.
+
+“Yield.”
+
+You don’t.
+
+“*Yield*, {n}.”
+
+You don’t. Something in your shoulder makes a wet, terrible pop, and the world goes white at the edges, and still you don’t say it.
+
+It’s Emetterio who ends it, finally, by calling the bout: unable to continue. Sorrel lets go and stares down at you, breathing hard, with an expression you can’t read.
+
+“You’re out of your mind,” she says. But she’s the one who helps you to the healers, and she waits outside until they’ve put your shoulder back in.
+
+The healer straps your arm and frowns. “Two weeks before you climb anything,” she says. “Three would be better.”
+
+The Gauntlet is in less than three.`,c:[{t:'Go to Battle Brief with your arm strapped.',go:'brief'}]},
 brief:{ch:2,art:'mat',t:`Battle Brief is held in a tiered room with a huge map of Navarre on the wall, the eastern border inked in red.
 
 Professor Devera taps a pin near the mountains. “An outpost fell last week. Two riders lost, a third wounded. Our reports say gryphon fliers struck after dark.” She turns to the room. “First-years. Why did it fall?”
@@ -551,9 +609,10 @@ Professor Devera taps a pin near the mountains. “An outpost fell last week. Tw
 Sorrel answers instantly: the outpost was undermanned, its rotation was late, it was a textbook failure of logistics. Devera nods. “Correct, as far as it goes.”
 
 Then her gaze lands on you.`,c:[
- {t:'“What did the wounded rider say? Reports are clean. People aren’t.”',go:'brief_a',fx:{heart:1}},
+ {t:'“What did the wounded rider say? Reports are clean. People aren’t.”',go:'brief_a',fx:{heart:1,f:{sealed:1}}},
  {t:'“How did fliers get that deep without anyone seeing them? The wards should have held.”',go:'brief_b',fx:{cunning:1,f:{wards:1}}},
- {t:'“I don’t know. But I’d volunteer to go find out.”',go:'brief_c',fx:{courage:1}}]},
+ {t:'“I don’t know. But I’d volunteer to go find out.”',go:'brief_c',fx:{courage:1,f:{volunteered:1}}},
+ {t:'Say nothing. First-years who draw attention in Battle Brief get noticed by the wrong people.',go:'brief_d',fx:{courage:-1,cunning:1}}]},
 brief_a:{ch:2,art:'mat',t:`Devera’s eyebrows rise. “An interesting instinct,” she says. “The wounded rider’s account is sealed. Above my rank.” Something passes over her face. “Which is, itself, information. Remember that.”
 
 Behind you, someone quietly shifts in their seat. You glance back. A dark-haired third-year near the back is watching you with sharp, thoughtful eyes. He looks away before you can place him.`,c:[{t:'Class dismissed.',go:'kitchen'}]},
@@ -568,10 +627,17 @@ Odessa elbows you after class. “What did you *do*?”
 “Asked a question,” you say. You’re not sure it was the question that made them stare.`,c:[{t:'Class dismissed.',go:'kitchen'}]},
 brief_c:{ch:2,art:'mat',t:`Laughter ripples around the room. It isn’t entirely unkind.
 
-Devera doesn’t laugh. “First-years don’t go to the border,” she says. “Dragons decide who goes to the border. Ask me again after Threshing.” Then, after a beat: “I hope you do.”
+Devera doesn’t laugh. “First-years don’t go to the border,” she says. “Dragons decide who goes to the border. Ask me again after Threshing.” She writes something down. “I’ll remember that you asked.”
 
 Odessa is grinning at you sideways. “You are completely unhinged,” she whispers. “I love it.”`,c:[{t:'Class dismissed.',go:'kitchen'}]},
-kitchen:{ch:2,art:'night',t:`Supper is a grey stew that tastes like regret, and by nightfall you’re hungry again. Odessa swears the kitchens leave the day’s bread out, so you slip down the back stairs while the barracks snore.
+brief_d:{ch:2,art:'mat',t:`You look down at your notes and say nothing.
+
+Devera waits a moment, then moves on to someone else. It’s the safe choice. It doesn’t feel like it.
+
+After class, Odessa gives you a strange look. “You knew something,” she says. “I saw your face. Why didn’t you say it?”
+
+You don’t have a good answer for that either.`,c:[{t:'Class dismissed.',go:'kitchen'}]},
+kitchen:{ch:2,art:'night',t:s=>`Supper is a grey stew that tastes like regret, and by nightfall you’re hungry again. ${s.f.hurt==='shoulder'?'Your shoulder throbs in its sling. ':''}Odessa swears the kitchens leave the day’s bread out, so you slip down the back stairs while the barracks snore.
 
 The kitchen is warm and dim, lit by one lantern and the glow of a banked hearth. Someone is already sitting on the floor in front of it.
 
@@ -584,40 +650,99 @@ They’re the scruffiest, most dignified little creatures you’ve ever seen, wi
 Charlie is trying very hard to climb your leg.`,c:[
  {t:'Sit down on the warm stones and let Charlie climb straight into your lap.',go:'kitchen2',fx:{heart:1,ezra:1,f:{dog:'charlie'}}},
  {t:'Hold out your hand to Archie, perfectly still, and let *him* decide.',go:'kitchen2',fx:{grit:1,ezra:1,f:{dog:'archie'}}},
- {t:'“So what does a second-year rider get out of sneaking down here every night?”',go:'kitchen2',fx:{cunning:1,ezra:1,f:{dog:'ask'}}}]},
+ {t:'“So what does a second-year rider get out of sneaking down here every night?”',go:'kitchen2',fx:{cunning:1,ezra:1,f:{dog:'ask'}}},
+ {t:'Grab the bread and go. A second-year hiding in the kitchens is exactly the kind of trouble you don’t need.',go:'kitchen_no',fx:{cunning:1,heart:-1,f:{dog:'none'}}}]},
+kitchen_no:{ch:2,art:'night',t:`You take a heel of bread from the basket, give him a polite nod, and head for the door.
+
+“Fair enough,” Ezra says behind you. He doesn’t sound offended. He sounds a little disappointed, which is worse.
+
+Charlie follows you all the way to the stairs before Ezra whistles him back.
+
+You’re almost at the top when you hear him call, low: “Hey. Barlowe’s been asking about you. Be careful on the stairs at night.”
+
+By the time you turn around, the kitchen door has swung shut.`,c:[{t:'Go back to bed.',go:'night'}]},
 kitchen2:{ch:2,art:'night',t:s=>`${({charlie:'Charlie lands in your lap like he’s been waiting all his life for it, turns around three times, and collapses with a sigh. Archie watches this betrayal with open disgust.\n\n“That’s it,” Ezra says. “You’re ruined. He’ll follow you to class now.”',archie:'Archie looks at your hand for a long, long time. Then, with tremendous ceremony, he steps forward and rests his bearded chin in your palm.\n\nEzra stares. “He doesn’t do that,” he says. “He’s known me a year and he’s only just started tolerating me. What did you do?”\n\n“Nothing. I waited.”\n\n“Huh,” says Ezra, and looks at you like you’re a puzzle he wants to solve.',ask:'Ezra scratches Charlie’s ears and takes his time answering.\n\n“Quiet,” he says finally. “Everybody up there is always deciding who’s strong and who’s going to die. Down here, these two just want to know if you’ve got cheese.” He glances at you. “Do you have cheese?”\n\nYou don’t. Charlie forgives you anyway.'})[s.f.dog]}
 
 You end up staying far too long. Ezra tells you about his dragon, a brown clubtail called Kaedrith who regards both dogs as appetizers and Ezra as a long-term disappointment. You tell him about ${s.f.home}, and the parapet, and the stew. He laughs at the right parts.
 
 When the hearth burns low, he hands you a heel of bread wrapped in a cloth.
 
-“Barlowe’s been asking about you,” he says, more quietly. “Be careful on the stairs at night.”
+“Barlowe’s been asking about you,” he says, more quietly. “Be careful on the stairs at night. And if you ever need me, I’m down here most nights. Just yell.”
 
 Then, as you reach the door: “Come back sometime. They like you.” Archie sneezes. Ezra doesn’t look up from the dogs. “They’re not the only ones.”`,c:[{t:'Go back up the stairs, grinning like an idiot.',go:'night'}]},
-night:{ch:2,art:'night',t:`A few nights later, well past midnight, you’re coming back from the bathhouse with your hair still wet, taking the long way, because the long way has fewer upperclassmen. Ezra’s warning is in the back of your mind.
+night:{ch:2,art:'night',t:s=>s.f.jack===2?`A few nights later, well past midnight, you’re coming back from the bathhouse with your hair still wet, taking the long way, because the long way has fewer upperclassmen.
+
+The lantern at the top of the back stairs has been put out.
+
+“There you are,” says Jack Barlowe pleasantly, stepping out of the dark. Two of his friends close in behind you on the landing. “From the wall. I told you I’d remember your face.”
+
+The stairwell drops away beside you, steep and black.
+
+“Accidents happen on these stairs,” he says. “Everyone knows that. Nobody even asks questions anymore.”`:`A few nights later, well past midnight, you’re coming back from the bathhouse with your hair still wet, taking the long way, because the long way has fewer upperclassmen.
 
 Voices in the stairwell. Low laughter.
 
-You edge to the corner and look. Jack Barlowe and two of his friends have Brix backed against the wall at the top of the steep stairs. Brix could flatten any one of them, but he’s staring past them at the long drop down the stairwell, and he isn’t moving.
+You edge to the corner and look. Jack Barlowe and two of his friends have Brix backed against the wall at the top of the steep stairs. ${s.f.brixHurt===undefined&&s.f.abandonedBrix&&!s.f.mending?'His eyes find yours over Barlowe’s shoulder, and you see him expect you to walk away again.':'Brix could flatten any one of them, but he’s staring past them at the long drop down the stairwell, and he isn’t moving.'}
 
-“The big ones fall hardest,” Barlowe is saying pleasantly. “Want to see?”`,c:s=>{const c=[
- {t:'Step into the light and say Barlowe’s name, loudly.',go:'n_brave',req:{courage:2},fx:{courage:1,brix:2}},
- {t:'Knock over the lantern rack. Let it crash. Shout *“Professor, up here!”*',go:'n_trick',fx:{cunning:1,brix:2}},
- {t:'Run for Callum. Fast.',go:'n_callum',fx:{callum:1,brix:1}}];
- if(s.f.item==='dagger')c.splice(1,0,{t:'Draw your dagger. Let them see it catch the light.',go:'n_dagger',req:{grit:2},fx:{grit:1,brix:2},tag:'Your dagger'});
+“The big ones fall hardest,” Barlowe is saying. “Want to see?”`,c:s=>{
+ if(s.f.jack===2){const c=[
+  {t:'Bluff. Tell him Callum knows exactly where you are and when you’re due back.',go:'ny_bluff',req:{cunning:2},fx:{cunning:1}},
+  {t:'Fight your way past them. You won’t make it easy.',go:'ny_fight',req:{grit:3},fx:{grit:1,courage:1,f:{hurt:'ribs',fought:1}}},
+  {t:'Shout for help, as loud as you can.',go:'ny_help'}];
+  if(s.f.item==='dagger')c.splice(1,0,{t:'Draw your dagger.',go:'ny_dagger',fx:{grit:1,callum:-1,f:{disciplined:1}},tag:'Your dagger'});
+  return c}
+ const back=s.f.abandonedBrix?{brix:3,f:{mended:1}}:{brix:2};
+ const c=[
+ {t:'Step into the light and say Barlowe’s name, loudly.',go:'n_brave',req:{courage:2},fx:{courage:1,...back}},
+ {t:'Knock over the lantern rack. Let it crash. Shout *“Professor, up here!”*',go:'n_trick',fx:{cunning:1,...back}},
+ {t:'Run for Callum. Fast.',go:'n_callum',fx:{callum:1,brix:1}},
+ {t:'Back away quietly. It isn’t your fight, and there are three of them.',go:'n_walk',fx:{heart:-1,courage:-1,brix:-3,f:{brixHurt:1}}}];
+ if(s.f.item==='dagger')c.splice(1,0,{t:'Draw your dagger. Let them see it catch the light.',go:'n_dagger',req:{grit:2},fx:{grit:1,...back},tag:'Your dagger'});
  return c}},
+ny_bluff:{ch:2,art:'night',t:`“Callum Reyne walked me to the bathhouse,” you say, and somehow your voice doesn’t shake. “He’s waiting at the bottom of the main stairs, because I told him I’d be ten minutes. It’s been nine.”
+
+It’s a lie. Barlowe searches your face for it.
+
+You give him nothing.
+
+“Another night, then,” he says at last, and steps back to let you pass. As you go by, he leans in close. “There are a lot of nights in a year, {n}.”
+
+You don’t run until you’re around the corner. Then you run all the way to your bunk.`,c:[{t:'Lie awake with your heart pounding.',go:'sorrel'}]},
+ny_fight:{ch:2,art:'night',t:`You don’t wait for them to start it.
+
+You drive your elbow into the first one’s face and feel his nose go. The second one catches you around the ribs, and Barlowe’s fist finds the same place twice. Something cracks. You bite down on the scream and get your back to the wall, away from the drop, and you don’t go down.
+
+Then there are boots on the stairs below and someone shouting, and Barlowe’s friends drag the one with the broken nose away into the dark.
+
+By morning, everyone in Fourth Wing has heard that a first-year sent one of Barlowe’s friends to the healers. People look at you differently in the hall.
+
+Your ribs are cracked. The healer binds them tight and tells you to rest. You laugh, and it hurts.`,c:[{t:'Grit your teeth and keep going.',go:'sorrel'}]},
+ny_dagger:{ch:2,art:'night',t:`You draw. The blade catches what little light there is.
+
+Barlowe stops. He’s weighing it. Then he smiles, slow and satisfied, and steps back with his hands up.
+
+“Steel off the mat,” he says. “That’s a Codex violation, first-year. I’d hate to have to report it.”
+
+He reports it.
+
+Callum hauls you into his office the next morning, white with anger. “Do you know what they do to cadets who draw on other cadets outside a challenge?” He doesn’t wait for an answer. “Three weeks of punishment duty. You’re lucky it isn’t worse. And I had to beg for that.”
+
+You walk out with your dagger confiscated and your squad leader not quite able to look at you.`,c:[{t:'Report for punishment duty.',go:'sorrel',fx:{f:{item:'none'}}}]},
+ny_help:{ch:2,art:'night',t:s=>{const r=rescuer(s);return `You shout. Loud enough to wake the whole tower.
+
+${r?({ezra:'For one long, terrible second, nothing happens. Then there are footsteps pounding up from the kitchens, and Ezra Hale comes around the corner at a dead run, with two small bearded shapes barking furiously at his heels.\n\n“Barlowe,” he says, breathing hard. “Walk away. Now. Or Kaedrith and I come to find you tomorrow, and you can explain to *him* what you were doing.”\n\nBarlowe walks away.\n\nEzra doesn’t let go of your arm until you’re back at your door. “You yelled,” he says. “Good. Keep doing that.”',odessa:'A door bangs open down the corridor, and Odessa Marlow comes barreling out in her nightshirt with a boot in each hand, shrieking like a banshee. Lights go on. Heads appear. Suddenly there are twenty witnesses.\n\nBarlowe swears and melts back into the dark.\n\n“I *heard you*,” Odessa says, breathing hard, still brandishing a boot. “I always hear you. You talk in your sleep.”',sorrel:'Footsteps on the stair above, quick and light, and then Sorrel Vance is standing on the landing above Barlowe with her arms folded.\n\n“My mother sits on the Senarium,” she says coolly. “If anything happens to my squadmate, I’ll write to her tonight. You know she answers my letters.”\n\nBarlowe looks at her for a long moment. Then he goes.\n\nSorrel doesn’t say anything as she walks you back. At your door, she mutters, “Don’t make me do that again,” and leaves before you can thank her.',callum:'Callum Reyne is there almost before you finish shouting, as if he was already on his way. He takes in the scene in one glance.\n\n“Barlowe,” he says. “Tomorrow morning. Wingleader’s office.”\n\nBarlowe goes, though he takes his time about it. Callum walks you back without a word, then stops at your door. “Never the back stairs,” he says. “Never alone. I told you.”',brix:'There’s a roar from the floor below, and the stairs shake, and Brix Halloway comes up them three at a time like a bull through a gate.\n\nHe doesn’t say a word. He just stands between you and Barlowe and *looks* at them.\n\nBarlowe does some quick arithmetic about the stairwell and how far down it goes, and leaves.\n\n“On my own feet,” Brix says quietly, when they’re gone. “Your turn to lean on me.”'})[r]:'Nobody comes.\n\nYou shout until your voice cracks, and the tower stays dark and silent, and you understand, finally, that you haven’t made the kind of friends here who come running in the night.\n\nBarlowe lets his friends hold you while he works on your ribs. He’s careful about it. Careful not to break anything that will show.\n\n“Accidents,” he says, when he’s finished, and leaves you curled on the landing.\n\nIt takes you a long time to get back to your bunk.'}`},c:s=>rescuer(s)?[{t:'Go back to your bunk.',go:'sorrel',fx:{[rescuer(s)]:1,f:{rescuer:rescuer(s)}}}]:[{t:'Get up. Somehow.',go:'sorrel',fx:{courage:-1,grit:1,f:{hurt:'ribs',alone:1}}}]},
 n_brave:{ch:2,art:'night',t:s=>`“Barlowe.”
 
 All three of them turn. You walk up the stairs into the lantern light like you own the building.
 
-${s.f.jack===2?'“Oh, it’s *you*,” Barlowe says, delighted. “From the wall.”':'“Who invited you?” Barlowe asks.'}
+${s.f.jack===1?'“Oh, it’s the clever one,” Barlowe says. “From the wall.”':'“Who invited you?” Barlowe asks.'}
 
 “It’s past curfew,” you say. “If something happens to him tonight, there’s a witness. And I talk a *lot*.”
 
 The silence stretches. Then Barlowe laughs and steps back. “Another time,” he says to Brix, and the three of them saunter off.
 
-Brix sits down hard on the step. “You’re insane,” he whispers. “Thank you. You’re insane.”`,c:[{t:'Walk him back to the barracks.',go:'sorrel'}]},
-n_trick:{ch:2,art:'night',t:`You put your shoulder into the lantern rack. It goes over with a crash like the end of the world, iron and glass everywhere, and you yell, “*Professor! Up here!*” in your best panicked voice.
+Brix sits down hard on the step. ${s.f.abandonedBrix?'“You came back,” he says, staring at you. “This time, you came back.”':'“You’re insane,” he whispers. “Thank you. You’re insane.”'}`,c:[{t:'Walk him back to the barracks.',go:'sorrel'}]},
+n_trick:{ch:2,art:'night',t:s=>`You put your shoulder into the lantern rack. It goes over with a crash like the end of the world, iron and glass everywhere, and you yell, “*Professor! Up here!*” in your best panicked voice.
 
 Feet scramble. By the time you peek around the corner, Barlowe and his friends are gone, and Brix is standing alone, blinking.
 
@@ -625,7 +750,7 @@ Feet scramble. By the time you peek around the corner, Barlowe and his friends a
 
 “There’s no professor,” you agree. “Run.”
 
-You both run. You’re laughing so hard by the time you reach the barracks that you can barely breathe.`,c:[{t:'Catch your breath.',go:'sorrel'}]},
+You both run. You’re laughing so hard by the time you reach the barracks that you can barely breathe.${s.f.abandonedBrix?' At the door, Brix stops laughing long enough to say, “We’re square now. For the stairs.”':''}`,c:[{t:'Catch your breath.',go:'sorrel'}]},
 n_dagger:{ch:2,art:'night',t:`You don’t say anything. You just draw.
 
 The blade catches the lantern light and throws it up the wall. Three heads turn.
@@ -642,17 +767,29 @@ Callum answers his door in his shirtsleeves, takes one look at your face, and do
 “A word, Barlowe,” Callum says, in a tone that makes your own spine straighten.
 
 Later, Callum stops by your bunk. “You did that right,” he says. “Getting help isn’t weakness. Riders who think they have to do everything alone end up on the death roll.”`,c:[{t:'Try to sleep.',go:'sorrel'}]},
-sorrel:{ch:2,art:'night',t:`A few nights later, you can’t sleep, so you climb to the top of the wall where the wind comes off the mountains.
+n_walk:{ch:2,art:'night',t:`You step back into the dark, very quietly, and take the long way around.
+
+Nobody sees you go. That’s the worst part. Nobody will ever know.
+
+Except you.
+
+In the morning, Brix’s bunk is empty. The story going around the barracks is that he fell on the back stairs in the dark. His leg is broken in two places. The healers say he’ll walk again, but not in time for the Gauntlet.
+
+And cadets who don’t run the Gauntlet don’t go to the Threshing.
+
+Odessa cries into her porridge. Sorrel goes very quiet. Callum looks at every one of you in turn, as if he’s trying to work out who wasn’t there when it mattered.`,c:[{t:'Get through the day.',go:'sorrel'}]},
+sorrel:{ch:2,art:'night',t:s=>`A few nights later, you can’t sleep, so you climb to the top of the wall where the wind comes off the mountains.
 
 Someone is already there. Sorrel Vance, sitting with her knees pulled up, a letter crushed in one fist. Her face is wet.
 
-She sees you and goes rigid. “Go away.”
+${s.rel.sorrel<0?'She sees you and her lip curls. “Oh, good,” she says. “Come to enjoy the view?” But her voice breaks halfway through, and she can’t quite finish being cruel.':'She sees you and goes rigid. “Go away.”\n\nYou don’t, not right away. She doesn’t make you.'}
 
-You don’t, not right away. She doesn’t make you. After a moment, as if it costs her something, she says: “My brother was a rider. He died last year at the border. My mother writes every week to remind me she expects me to bond a red. Like him.” She laughs, and it cracks. “I don’t even know if I *want* one.”`,c:s=>{const c=[
- {t:'Sit down next to her. Don’t say anything. Just stay.',go:'s_end',fx:{heart:1,sorrel:2,f:{sorrelAlly:1}}},
- {t:'Tell her she’s the best fighter in your squad, and you’d rather have her beside you than against you.',go:'s_end',fx:{courage:1,sorrel:2,f:{sorrelAlly:1}}},
+After a moment, as if it costs her something, she says: “My brother was a rider. He died last year at the border. My mother writes every week to remind me she expects me to bond a red. Like him.” She laughs, and it cracks. “I don’t even know if I *want* one.”`,c:s=>{const riv=s.rel.sorrel<0,c=[
+ {t:'Sit down next to her. Don’t say anything. Just stay.',go:'s_end',req:riv?{heart:3}:undefined,fx:{heart:1,sorrel:riv?3:2,f:{sorrelAlly:1}}},
+ {t:'Tell her she’s the best fighter in your squad, and you’d rather have her beside you than against you.',go:'s_end',req:riv?{courage:3}:undefined,fx:{courage:1,sorrel:riv?3:2,f:{sorrelAlly:1}}},
  {t:'Leave her be. Someone as proud as Sorrel wouldn’t want to be seen like this.',go:'s_left',fx:{cunning:1}}];
- if(s.f.item==='letter')c.unshift({t:'Take out your own letter from home, still unread. Ask if she’ll sit with you while you finally open it.',go:'s_letter',fx:{heart:1,sorrel:3,f:{sorrelAlly:1}},tag:'Your letter'});
+ if(s.f.item==='letter')c.unshift({t:'Take out your own letter from home, still unread. Ask if she’ll sit with you while you finally open it.',go:'s_letter',fx:{heart:1,sorrel:riv?4:3,f:{sorrelAlly:1}},tag:'Your letter'});
+ if(riv)c.push({t:'“Maybe if you were less of a misery, someone would want to sit with you.”',go:'s_cruel',fx:{heart:-1,sorrel:-2,f:{sorrelEnemy:1}}});
  return c}},
 s_letter:{ch:2,art:'night',t:`You sit beside her and take out the letter you’ve carried since Conscription Day. The paper is soft from your pocket.
 
@@ -674,60 +811,82 @@ Eventually Sorrel wipes her face on her sleeve. “If you tell anyone about this
 “Good.” A pause. Then, quietly: “Thanks, {n}.”
 
 It’s the first time she’s used your name.`,c:[{t:'Head back down together.',go:'close2'}]},
-s_left:{ch:2,art:'night',t:`You give her a small nod and climb back down. Some things aren’t yours to fix.
+s_left:{ch:2,art:'night',t:s=>s.rel.sorrel<0?`You turn and climb back down without a word.
+
+The next morning, Sorrel is her usual self: perfect boots, sharp tongue, top marks. Whatever you saw on the wall, it might never have happened.
+
+At breakfast, when Barlowe’s friends jostle your tray and your porridge goes everywhere, Sorrel watches from the next table and doesn’t move.`:`You give her a small nod and climb back down. Some things aren’t yours to fix.
 
 The next morning, Sorrel is her usual self: perfect boots, sharp tongue, top marks. If she’s grateful you didn’t see her, she doesn’t show it.
 
 But at breakfast, when Barlowe’s friends jostle your tray, Sorrel stands up from the next table and stares at them until they leave. She doesn’t look at you afterward.
 
 Maybe that’s her way of saying something.`,c:[{t:'Finish breakfast.',go:'close2'}]},
-close2:{ch:2,art:'night',type:'end',next:'c3',t:`Back in your bunk, Odessa hangs her head over the edge of the upper bed, braid swinging.
+s_cruel:{ch:2,art:'night',t:`The words are out before you can stop them.
+
+Sorrel goes perfectly still. Then she folds the letter, very carefully, and stands.
+
+“Thank you,” she says, in a voice like frost. “That’s very clarifying.”
+
+She walks past you and down the stairs, and she doesn’t look back.
+
+From then on, she doesn’t speak to you at all unless Callum makes her. Odessa notices. Brix notices. Everyone notices.`,c:[{t:'Go to bed.',go:'close2'}]},
+close2:{ch:2,art:'night',type:'end',next:'c3',t:s=>`Back in your bunk, Odessa hangs her head over the edge of the upper bed, braid swinging.
 
 “Callum says the Gauntlet is in four days,” she whispers. “And Threshing right after.”
 
-“I know.”
+${s.f.brixHurt?'Neither of you looks at Brix’s empty bunk.':s.f.hurt?`Your ${s.f.hurt} ache${s.f.hurt==='ribs'?'':'s'} every time you breathe too deep. Four days isn’t long enough to heal.`:'“I know.”'}
 
 “The dragons will be watching, you know. Picking. That’s what everyone says.”
 
 You stare up at the underside of her bunk and think about wings blotting out stars.
 
-“I know,” you say again.`},
+“I know,” you say.`},
 
-c3:{ch:3,art:'gauntlet',t:`The Gauntlet is a climbing course carved into the side of the mountain: rope swings, rotating log steps, sheer rock, and a final tower that takes most cadets three tries just to reach. If you fall, there are nets. Mostly.
+c3:{ch:3,art:'gauntlet',t:s=>`${s.f.wards?'The night before training starts, you find a folded scrap of paper under your pillow. No name. The handwriting is sharp and slanted.\n\n*Stop asking about the wards. Questions like that get first-years killed. Burn this.*\n\nYou burn it. But you don’t forget it.\n\n':''}The Gauntlet is a climbing course carved into the side of the mountain: rope swings, rotating log steps, sheer rock, and a final tower that takes most cadets three tries just to reach. If you fall, there are nets. Mostly.
 
-Squads that finish together earn respect. Cadets who don’t finish at all don’t usually get chosen at Threshing.
+Squads that finish together earn respect. Cadets who don’t finish at all don’t go to the Threshing.
 
-For four days, Callum drives you up and down the practice course until your hands are raw. On the last evening, he gives you one free hour.
+For four days, Callum drives you up and down the practice course until your hands are raw. ${s.f.hurt?`Every climb is agony on your ${s.f.hurt==='ribs'?'cracked ribs':'bad shoulder'}.`:''} On the last evening, he gives you one free hour.
 
-“Spend it wisely,” he says. “That’s an order.”`,c:[
+“Spend it wisely,” he says. “That’s an order.”`,c:s=>{const c=[];
+ if(s.f.hurt)c.push({t:`Go to the healers and let them finish mending your ${s.f.hurt}. You’ll lose your last practice, but you’ll climb whole.`,go:'c3_day',fx:{grit:-1,f:{healed:1}},tag:'Heal'});
+ c.push(
  {t:'The rotating logs. Again and again, until your feet know them in the dark.',go:'c3_day',fx:{grit:1}},
  {t:'The rope swing over the drop. The one that scares you most.',go:'c3_day',fx:{courage:1}},
- {t:'Walk the course slowly, and work out the fastest line through it.',go:'c3_day',fx:{cunning:1,f:{route:1}}},
- {t:'Help Brix with the climbing wall, even though it costs you your own practice.',go:'c3_day',fx:{heart:1,brix:2,f:{trainedBrix:1}}}]},
+ {t:'Walk the course slowly, and work out the fastest line through it.',go:'c3_day',fx:{cunning:1,f:{route:1}}});
+ if(s.f.brixHurt)c.push({t:'Visit Brix in the infirmary instead.',go:'c3_visit',fx:{heart:1,brix:1}});
+ else c.push({t:'Help Brix with the climbing wall, even though it costs you your own practice.',go:'c3_day',fx:{heart:1,brix:2,f:{trainedBrix:1}}});
+ return c}},
+c3_visit:{ch:3,art:'night',t:s=>`Brix is propped up in a narrow infirmary bed with his leg splinted from hip to ankle. He watches you come in and doesn’t say anything.
+
+You sit. You tell him the squad misses him. You tell him Odessa has been stealing his breakfast rolls “to keep them safe.”
+
+${s.rel.brix<=-2?'He lets you talk. When you finally run out of things to say, he turns his face to the wall. “I heard you on the stairs that night,” he says. “Before you left.”\n\nYou sit there a while longer. He doesn’t turn back.':'He almost smiles at that. When you get up to go, he catches your sleeve. “Finish it,” he says. “The Gauntlet. Finish it for both of us.”'}`,c:[{t:'Go and finish it.',go:'c3_day'}]},
 c3_day:{ch:3,art:'gauntlet',t:s=>`The morning of the Gauntlet is bright and cold and cloudless, which somehow makes it worse.
 
 Upperclassmen line the ridge above the course to watch. You spot the Fourth Wing’s wingleader up there, arms folded, perfectly unreadable. Near him stands the small cadet with the silver-tipped braid. Somebody’s whispering that she was going to try the course in her own way. Odessa says she’s rooting for her.
 
 Once, a vast shadow slides across the rock face. When you look up, there’s only empty sky.
 
-${s.f.trainedBrix?'Brix catches your eye and taps his chest, right where his heart is. *We’ve got this.*':'Brix looks ill. Odessa is bouncing on her toes. Sorrel has her eyes closed, lips moving.'}
+${s.f.brixHurt?'There are four of you at the start line instead of five. Brix’s absence is a hole nobody mentions.':s.f.trainedBrix?'Brix catches your eye and taps his chest, right where his heart is. *We’ve got this.*':'Brix looks ill. Odessa is bouncing on her toes. Sorrel has her eyes closed, lips moving.'}${s.f.hurt&&!s.f.healed?` Your ${s.f.hurt} throb${s.f.hurt==='ribs'?'':'s'} with every heartbeat.`:''}
 
 “First Squad, Tail Section,” calls the proctor. “Go.”`,c:[{t:'Run for the wall.',go:'c3_wall'}]},
-c3_wall:{ch:3,art:'gauntlet',t:`The first stretch is sheer rock with handholds chiseled into it, slick with dew. You climb, and climb, and your forearms start to scream.
+c3_wall:{ch:3,art:'gauntlet',t:s=>`The first stretch is sheer rock with handholds chiseled into it, slick with dew. You climb, and climb, and your forearms start to scream.${s.f.hurt&&!s.f.healed?` Your ${s.f.hurt==='ribs'?'ribs scream':'shoulder screams'} louder.`:''}
 
-Halfway up, a hold crumbles under your fingers.`,c:[
- {t:'Lunge for the next hold up. Commit.',go:'c3_mid',req:{courage:2}},
- {t:'Freeze, breathe, and test every hold before you trust it.',go:'c3_mid',req:{grit:2}},
- {t:'Traverse sideways to the crack you spotted earlier. It’s a natural ladder.',go:'c3_mid',req:{cunning:2}},
- {t:'Hang on. Find any foothold. It doesn’t matter how slow.',go:'c3_mid',fx:{grit:1,f:{slow:1}}}]},
+Halfway up, a hold crumbles under your fingers.`,c:s=>{const w=s.f.hurt&&!s.f.healed?1:0;return [
+ {t:'Lunge for the next hold up. Commit.',go:'c3_mid',req:{courage:2+w}},
+ {t:'Freeze, breathe, and test every hold before you trust it.',go:'c3_mid',req:{grit:2+w}},
+ {t:'Traverse sideways to the crack you spotted earlier. It’s a natural ladder.',go:'c3_mid',req:{cunning:s.f.route?1:2+w}},
+ {t:'Hang on. Find any foothold. It doesn’t matter how slow.',go:'c3_mid',fx:w?{grit:1,courage:-1,f:{slow:1}}:{grit:1,f:{slow:1}}}]}},
 c3_mid:{ch:3,art:'gauntlet',t:`You make the ledge. The logs come next, great rotating trunks set over a drop, and you take them in a staggered rhythm, half running, half falling forward.
 
 Then you hear Odessa scream.
 
 She’s missed the rope swing. She’s hanging from the knotted end with one hand, swinging over the gap, her other hand clawing at air. The proctor’s glass is running. Every second you spend here is a second off your time.`,c:[
- {t:'Go back for her. Brace on the ledge and reach. The clock can go to hell.',go:'c3_help',fx:{heart:1,odessa:2,f:{savedOdessa:1}}},
+ {t:'Go back for her. Brace on the ledge and reach. The clock can go to hell.',go:'c3_help',fx:{heart:1,odessa:2,f:{savedOdessa:1,slow:1}}},
  {t:'Shout instructions: *left foot on the knot, swing toward you, now!*',go:'c3_shout',fx:{cunning:1,odessa:1}},
- {t:'She’s stronger than she thinks. Yell that she can do it, and keep going.',go:'c3_go',fx:{grit:1,odessa:1}}]},
+ {t:'She’s stronger than she thinks. Yell that she can do it, and keep going.',go:s=>s.rel.odessa>=3?'c3_go':'c3_fall',fx:{grit:1}}]},
 c3_help:{ch:3,art:'gauntlet',t:`You drop flat on the ledge, hook your boots around a root, and stretch your arm out over nothing.
 
 “Swing to me!”
@@ -750,46 +909,56 @@ You don’t see what happens next because you’re already on the next obstacle.
 
 “I *hate* you,” she gasps, passing you.
 
-“You’re welcome,” you gasp back.`,c:[{t:'Go for the tower.',go:'c3_last'}]},
+“You’re welcome,” you gasp back. She trusted herself because you trusted her. You’ll take it.`,c:[{t:'Go for the tower.',go:'c3_last'}]},
+c3_fall:{ch:3,art:'gauntlet',t:`“*You can do this, Marlow!*” you yell over your shoulder, and keep climbing.
+
+Behind you, there’s a cry and a long, sickening silence, and then the soft *whump* of a body hitting the net far below.
+
+You look back. Odessa is lying in the net, staring up at the sky. The proctor is already writing something down.
+
+A cadet who falls from the rope swing doesn’t get a second run.
+
+You’re still on the course. You still have to finish. You turn back to the rock, and you climb, and you try not to think about the way she was looking at you when she let go.`,c:[{t:'Keep climbing. You can’t undo it now.',go:'c3_last',fx:{heart:-1,odessa:-2,f:{odessaFailed:1}}}]},
 c3_last:{ch:3,art:'gauntlet',t:s=>`The final tower. A smooth pillar of rock with a gap near the top, and a single rope on the far side of it.
 
-Sorrel is already there, crouched on the lip of the gap, judging the distance. She looks back and sees you.
-
-${s.f.sorrelAlly?'And without a word, she holds out her hand. “Together,” she says. “On three.”':'She gives you a long, unreadable look, then turns back to the gap. She jumps, catches the rope, and climbs out of sight.'}`,c:s=>{const c=[];
+${s.f.sorrelEnemy?'Sorrel is already there. She looks back, sees you coming, and very deliberately takes the rope, climbs, and hauls the end of it up after her, out of your reach.':s.f.sorrelAlly?'Sorrel is already there, crouched on the lip of the gap, judging the distance. She looks back and sees you. And without a word, she holds out her hand. “Together,” she says. “On three.”':'Sorrel is already there, crouched on the lip of the gap, judging the distance. She gives you a long, unreadable look, then jumps, catches the rope, and climbs out of sight.'}${!s.f.brixHurt&&s.rel.brix>=3?'\n\nBehind you, someone breathes hard. Brix has caught up. He looks at the gap, looks at you, and laces his huge fingers together into a step. “I’ll boost you,” he says. “Then you pull me up.”':''}`,c:s=>{const c=[],far=s.f.sorrelEnemy?1:0;
  if(s.f.sorrelAlly)c.push({t:'Take Sorrel’s hand. On three.',go:'c3_top',fx:{sorrel:1,courage:1,f:{jumpedTogether:1}},tag:'Together'});
+ if(!s.f.brixHurt&&s.rel.brix>=3)c.push({t:'Step into Brix’s hands. Then haul him up after you.',go:'c3_top',fx:{brix:1,heart:1,f:{brixBoost:1}},tag:'Brix'});
  c.push(
- {t:'Jump for the rope.',go:'c3_top',req:{courage:3},fx:{courage:1}},
+ {t:'Jump for the rock beside the gap and climb.',go:'c3_top',req:{courage:3+far},fx:{courage:1}},
  {t:'Take the long way around the outside of the pillar, hand over hand.',go:'c3_top',req:{grit:3},fx:{grit:1}},
  {t:'There’s a lip of rock just under the gap. Use it to cut the jump in half.',go:'c3_top',req:{cunning:3},fx:{cunning:1}},
  {t:'Take the slow route up the chain ladder. Finishing is what matters.',go:'c3_top',fx:{f:{slow:1}}});
  return c}},
-c3_top:{ch:3,art:'gauntlet',t:s=>`${s.f.jumpedTogether?'You jump together, and for one weightless second there is nothing under you at all. Then the rope is in your hands, and Sorrel’s laughing, actually *laughing*, as you both climb.':'You make it. You don’t entirely remember how.'}
+c3_top:{ch:3,art:'gauntlet',t:s=>{const whole=!s.f.brixHurt&&!s.f.odessaFailed;return `${s.f.jumpedTogether?'You jump together, and for one weightless second there is nothing under you at all. Then the rope is in your hands, and Sorrel’s laughing, actually *laughing*, as you both climb.':s.f.brixBoost?'Brix launches you upward like you weigh nothing. You catch the edge, scramble over, then brace your boots and haul with everything you have until Brix comes over the top beside you, roaring.':'You make it. You don’t entirely remember how.'}
 
-And then you’re at the top, on your knees on flat stone, and the proctor is calling out a time, and it’s ${s.f.slow?'not the fastest':'a good one, a *really* good one'}, and you don’t care, because you finished.
+And then you’re at the top, on your knees on flat stone, and the proctor is calling out a time, and it’s ${s.f.slow?'not the fastest':'a good one, a *really* good one'}, and you finished.
 
-One by one, your squad comes over the edge. Odessa. Sorrel. And last of all, ${s.rel.brix>=3?'Brix, hauling himself up with a roar like a bear, grinning from ear to ear. When he sees you, he yells, “*On my own feet!*” and the whole ridge cheers.':'Brix, slow and shaking, but upright. He finished.'}
+${s.f.odessaFailed?'Sorrel comes over the edge. Then, eventually, Brix. You keep watching the edge for Odessa, even though you know she isn’t coming.':s.f.brixHurt?'Odessa comes over the edge, then Sorrel. Then nobody, because the fifth of you is lying in an infirmary bed.':'One by one, your squad comes over the edge. Odessa. Sorrel. And last of all, '+(s.rel.brix>=3?'Brix, grinning from ear to ear. When he sees you, he yells, “*On my own feet!*” and the whole ridge cheers.':'Brix, slow and shaking, but upright. He finished.')}
 
-First Squad, Tail Section. All of you. Every single one.
-
-Callum, waiting at the top, looks over the five of you, battered and bleeding and grinning like fools. “Huh,” he says. Then, after a long moment: “Good.”`,c:[{t:'Head down the ridge path.',go:'c3_ezra'}]},
+${whole?'First Squad, Tail Section. All of you. Every single one.\n\nCallum, waiting at the top, looks over the five of you, battered and bleeding and grinning like fools. “Huh,” he says. Then, after a long moment: “Good.”':'Callum, waiting at the top, counts you. He doesn’t say anything. He doesn’t need to.\n\n“Squads that finish together go into the Threshing with a reputation,” he says at last, quietly. “Squads that don’t, go in with something to prove. Make sure you prove it.”'}`},c:[{t:'Head down the ridge path.',go:'c3_ezra'}]},
 c3_ezra:{ch:3,art:'gauntlet',t:s=>`At the bottom of the ridge path, someone is waiting.
 
-Ezra, leaning against the rock with his arms folded, and at his feet, two small bearded shapes straining at a length of kitchen string. Charlie spots you first and launches himself forward so hard he nearly strangles himself. Archie follows at a dignified trot, but his stub of a tail is going.
+Ezra, leaning against the rock with his arms folded, and at his feet, two small bearded shapes straining at a length of kitchen string. Charlie spots you first and launches himself forward so hard he nearly strangles himself. ${s.f.dog==='none'?'Archie hangs back and watches you, unsure.':'Archie follows at a dignified trot, but his stub of a tail is going.'}
 
 “I smuggled them out to watch,” Ezra says. “For morale. Theirs, obviously.”
 
-${s.f.savedOdessa?'He falls into step beside you. “I saw you go back for Marlow on the rope,” he says. “Half the ridge was yelling at you to keep going. You didn’t even hear them, did you?”':'He falls into step beside you. “I watched you on the tower,” he says. “I may have shouted. Loudly. Kaedrith says I embarrassed both of us.”'}
+${s.f.savedOdessa?'He falls into step beside you. “I saw you go back for Marlow on the rope,” he says. “Half the ridge was yelling at you to keep going. You didn’t even hear them, did you?”':s.f.odessaFailed?'He falls into step beside you, and for a while he doesn’t say anything. Then: “I saw Marlow fall. It happens. It isn’t only on you.” He pauses. “But it’s a little on you. You know that.”':'He falls into step beside you. “I watched you on the tower,” he says. “I may have shouted. Loudly. Kaedrith says I embarrassed both of us.”'}
 
-He’s looking at you the way he looked at you on the first day, a beat longer than strictly necessary.`,c:[
- {t:'Stop, go up on your toes, and kiss his cheek. Then keep walking like nothing happened.',go:'c3_ezra2',fx:{courage:1,ezra:2,f:{kiss:1}}},
- {t:'“Were you *worried* about me, Hale?”',go:'c3_ezra2',fx:{heart:1,ezra:2,f:{tease:1}}},
- {t:'Crouch down and greet the dogs first. Thoroughly. Make him wait.',go:'c3_ezra2',fx:{cunning:1,ezra:1,f:{dogsfirst:1}}}]},
-c3_ezra2:{ch:3,art:'gauntlet',t:s=>`${s.f.kiss?'Behind you, there’s a long silence, then the sound of Ezra Hale walking directly into a rock. Charlie barks at it on his behalf.\n\nWhen he catches up, his ears are red to the tips. He doesn’t say anything for a whole minute. Then, very quietly: “Okay. *Okay.*”':s.f.tease?'“Worried?” He scoffs. “Me? A second-year rider? Bonded to a clubtail? Absolutely not.”\n\nArchie looks up at him. Ezra looks back down at Archie.\n\n“Fine,” he says. “Terrified. Happy?”\n\nYou are, actually. Very.':'Charlie rolls onto his back. Archie permits a single ear scratch, then two, then leans his whole weight against your shin.\n\nWhen you finally stand up, Ezra is grinning at you, crooked and helpless. “You know,” he says, “I think that’s the order I’d have picked too.”'}
+${s.rel.ezra>=2?'He’s looking at you the way he looked at you on the first day, a beat longer than strictly necessary.':'He glances at you sideways, like he’s still trying to decide what to make of you.'}`,c:s=>{const c=[];
+ if(s.rel.ezra>=2)c.push({t:'Stop, go up on your toes, and kiss his cheek. Then keep walking like nothing happened.',go:'c3_ezra2',fx:{courage:1,ezra:2,f:{kiss:1}}});
+ c.push({t:'“Were you *worried* about me, Hale?”',go:'c3_ezra2',fx:{heart:1,ezra:2,f:{tease:1}}},
+ {t:'Crouch down and greet the dogs first. Thoroughly. Make him wait.',go:'c3_ezra2',fx:{cunning:1,ezra:1,f:{dogsfirst:1}}},
+ {t:'Thank him for coming, and keep your distance. You have a Threshing to survive.',go:'c3_ezra2',fx:{grit:1,ezra:-1,f:{distant:1}}});
+ return c}},
+c3_ezra2:{ch:3,art:'gauntlet',t:s=>s.f.distant?`He nods, like he expected that. “Smart,” he says. “Probably.”
 
-He reaches over and picks a bit of Gauntlet grit out of your hair, very carefully, like it matters. You walk the rest of the way back together, the dogs weaving between your feet.`,c:[{t:'Find your squad and celebrate.',go:'c3_night'}]},
-c3_night:{ch:3,art:'valley',type:'end',next:null,t:`That night, the whole squad sneaks onto the roof with a bottle of something terrible that Odessa smuggled in. Brix tells a story about a goat that makes Sorrel laugh so hard she has to lie down. Ezra turns up halfway through with Archie and Charlie tucked under his arms, which makes him instantly the most popular person on the roof. Callum pretends not to know where any of you are.
+He walks you back anyway, a careful arm’s length away, while Charlie weaves between your feet like he hasn’t heard about the new rules.`:`${s.f.kiss?'Behind you, there’s a long silence, then the sound of Ezra Hale walking directly into a rock. Charlie barks at it on his behalf.\n\nWhen he catches up, his ears are red to the tips. He doesn’t say anything for a whole minute. Then, very quietly: “Okay. *Okay.*”':s.f.tease?'“Worried?” He scoffs. “Me? A second-year rider? Bonded to a clubtail? Absolutely not.”\n\nArchie looks up at him. Ezra looks back down at Archie.\n\n“Fine,” he says. “Terrified. Happy?”\n\nYou are, actually. Very.':'Charlie rolls onto his back. Archie permits a single ear scratch, then two, then leans his whole weight against your shin.\n\nWhen you finally stand up, Ezra is grinning at you, crooked and helpless. “You know,” he says, “I think that’s the order I’d have picked too.”'}
 
-Later, when the others have gone to bed and Charlie is asleep on your boots, you stay out alone and look down into the valley.
+He reaches over and picks a bit of Gauntlet grit out of your hair, very carefully, like it matters. You walk the rest of the way back together, the dogs weaving between your feet.`,c:[{t:'Find your squad.',go:'c3_night'}]},
+c3_night:{ch:3,art:'valley',type:'end',next:null,t:s=>`${s.f.odessaFailed?'There’s no celebration that night. Odessa sits on her bunk with her knees pulled up and won’t talk to anyone. Cadets who fail the Gauntlet are allowed one retry, alone, in three days. If she fails that, she won’t stand in the Threshing field at all.\n\nWhen you try to say something, she rolls over to face the wall.':s.f.brixHurt?'The squad goes up to the roof that night, but nobody really feels like celebrating. Odessa saves a cup of something terrible for Brix, “for when he’s back,” and nobody says what everyone is thinking: when he’s back, the Threshing will be over.':'That night, the whole squad sneaks onto the roof with a bottle of something terrible that Odessa smuggled in. Brix tells a story about a goat that makes '+(s.f.sorrelAlly?'Sorrel laugh so hard she has to lie down.':'Odessa snort her drink. Sorrel, of course, doesn’t come.')+(s.rel.ezra>=2?' Ezra turns up halfway through with Archie and Charlie tucked under his arms, which makes him instantly the most popular person on the roof.':'')+' Callum pretends not to know where any of you are.'}
+
+Later, when the others have gone to bed, you stay out alone and look down into the valley.
 
 The moon is enormous. And as you watch, something crosses it: a shape too big to be a bird, wings longer than a house, moving with slow, deliberate grace.
 
@@ -822,7 +991,7 @@ const save=()=>{if(st.at!=='title')store.set({...st,hist:st.hist.slice(-25)})};
 let curArt='';
 
 function setArt(k,sil){const L=sil?{...lk(),style:'bob',sil:true}:lk(),key=k+JSON.stringify(L);if(key!==curArt){curArt=key;$('art').innerHTML=ART[k](L)}}
-function chips(){return st.last.length?st.last.map(x=>`<span>${esc(x)}</span>`).join(''):''}
+function chips(){return st.last.length?st.last.map(x=>`<span class="${/−|didn’t|won’t forgive/.test(x)?'down':''}">${esc(x)}</span>`).join(''):''}
 
 let mode='';
 function render(){
@@ -855,28 +1024,69 @@ function render(){
 }
 function push(){st.hist.push(JSON.stringify({...st,hist:[]}));if(st.hist.length>30)st.hist.shift()}
 let busy=false;
-const relMsg=(nm,v)=>v<0?`${nm} didn’t like that`:v>=2?`${nm} won’t forget that`:`${nm} will remember that`;
+const relMsg=(nm,v)=>v<=-2?`${nm} won’t forgive that easily`:v<0?`${nm} didn’t like that`:v>=2?`${nm} won’t forget that`:`${nm} will remember that`;
+function rescuer(s){
+  const ks=['ezra','odessa','sorrel','callum'];
+  if(!s.f.brixHurt&&(!s.f.abandonedBrix||s.f.mending||s.f.mended))ks.push('brix');
+  let best=null;for(const k of ks)if(s.rel[k]>=2&&(!best||s.rel[k]>s.rel[best]))best=k;
+  return best;
+}
 function pick(c,btn){
   if(busy)return;
   push();
   const fx=c.fx||{},big=[],sub=[];
   for(const k in fx){
     if(k==='f'){Object.assign(st.f,fx.f);continue}
-    if(STATS.includes(k)){st.st[k]+=fx[k];big.push(`${SNAME[k]} ${fx[k]>0?'+':''}${fx[k]}`)}
-    else if(k in st.rel){st.rel[k]+=fx[k];sub.push(relMsg(PEOPLE[k].split(' ')[0],fx[k]))}
+    if(STATS.includes(k)){st.st[k]+=fx[k];big.push({t:`${SNAME[k]} ${fx[k]>0?'+':'−'}${Math.abs(fx[k])}`,neg:fx[k]<0})}
+    else if(k in st.rel){st.rel[k]+=fx[k];sub.push({t:relMsg(PEOPLE[k].split(' ')[0],fx[k]),neg:fx[k]<0})}
   }
-  st.last=[...big,...sub];st.at=c.go;save();
+  st.last=[...big,...sub].map(x=>x.t);st.at=typeof c.go==='function'?c.go(st):c.go;save();
   const go=()=>{busy=false;render();top()};
   if(!btn||(!big.length&&!sub.length))return go();
   busy=true;
-  const head=big.length?big.join(' · '):sub.shift();
+  const head=big.length?big:[sub.shift()];
+  const allNeg=[...head,...sub].every(x=>x.neg);
   document.querySelectorAll('#choices .ch').forEach(b=>{if(b!==btn)b.classList.add('fade')});
-  btn.classList.add('burst');btn.disabled=false;
-  btn.innerHTML=`<span class="bx"><b>${esc(head)}</b>${sub.map(x=>`<small>${esc(x)}</small>`).join('')}<small class="tap">Tap to continue</small></span>`+
+  btn.classList.add('burst');if(allNeg)btn.classList.add('neg');btn.disabled=false;
+  btn.innerHTML=`<span class="bx"><b>${head.map(x=>`<span class="${x.neg?'down':''}">${esc(x.t)}</span>`).join(' · ')}</b>${sub.map(x=>`<small class="${x.neg?'down':''}">${esc(x.t)}</small>`).join('')}<small class="tap">Tap to continue</small></span>`+
     Array.from({length:12},(_,i)=>`<i class="sp" style="--a:${i*30}deg;--d:${90+(i%3)*30}px"></i>`).join('');
-  const t=setTimeout(go,2200);
+  const t=setTimeout(go,2400);
   btn.onclick=()=>{clearTimeout(t);go()};
 }
+function storyLog(s){
+  const f=s.f,L=[];
+  if(f.abandonedBrix&&!f.mending&&!f.mended)L.push('You left Brix frozen on the tower stairs.');
+  else if(f.abandonedBrix)L.push('You left Brix on the stairs, and then you came back for him.');
+  else if(f.brix)L.push('Brix crossed the parapet because of you.');
+  if(f.jack===2)L.push('You stood up to Jack Barlowe on the parapet. He remembers your face.');
+  else if(f.jack===1)L.push('You made Jack Barlowe look foolish on the parapet.');
+  if(f.scar)L.push('Your palms still carry the scars from the parapet.');
+  if(f.challenge&&f.beatSorrel)L.push('Sorrel challenged you on the mat, and you won.');
+  else if(f.yielded)L.push('You yielded to Sorrel’s challenge in front of half of Fourth Wing.');
+  else if(f.beatSorrel)L.push('You put Sorrel Vance on the mat.');
+  if(f.hurt==='shoulder')L.push('You refused to yield to Sorrel, and it cost you your shoulder.');
+  if(f.wards)L.push('You asked about the wards in Battle Brief. Someone warned you to stop.');
+  if(f.volunteered)L.push('Professor Devera wrote down that you volunteered for the border.');
+  if(f.sealed)L.push('You learned the wounded rider’s report was sealed.');
+  if(f.dog==='none')L.push('You walked out of the kitchen on Ezra and the dogs.');
+  if(f.rescuer)L.push(`${PEOPLE[f.rescuer]} came running when Barlowe cornered you.`);
+  if(f.alone)L.push('When Barlowe cornered you, nobody came.');
+  if(f.fought)L.push('You fought Barlowe’s crew on the back stairs and broke one’s nose.');
+  if(f.disciplined)L.push('You drew steel outside the mat and lost your dagger to punishment duty.');
+  if(f.brixHurt)L.push('You walked away from Brix in the stairwell. He broke his leg and missed the Gauntlet.');
+  if(f.mended)L.push('You saved Brix from Barlowe, and squared things for the stairs.');
+  if(f.sorrelAlly)L.push('Sorrel Vance trusts you, though she’d never say so.');
+  if(f.sorrelEnemy)L.push('You said something cruel to Sorrel. She hasn’t spoken to you since.');
+  if(f.healed)L.push('You chose to heal instead of train before the Gauntlet.');
+  if(f.savedOdessa)L.push('You went back for Odessa on the rope swing.');
+  if(f.odessaFailed)L.push('You kept climbing when Odessa fell. She failed the Gauntlet.');
+  if(f.jumpedTogether)L.push('You and Sorrel jumped the last gap together.');
+  if(f.brixBoost)L.push('Brix boosted you over the last gap, and you pulled him up after.');
+  if(f.kiss)L.push('You kissed Ezra Hale on the cheek. He walked into a rock.');
+  if(f.distant)L.push('You kept Ezra at arm’s length.');
+  return L;
+}
+function logHTML(){const L=storyLog(st);return L.length?`<ul class="log">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="note">Your story is just beginning.</p>'}
 function top(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function statsHTML(){return `<div class="stats">${STATS.map(k=>`<div class="stat"><b>${st.st[k]}</b>${SNAME[k]}<span>${SDESC[k]}</span><div class="bar"><i style="width:${Math.min(100,st.st[k]*12)}%"></i></div></div>`).join('')}</div>`}
 const FIRST={odessa:'line',sorrel:'line',brix:'form',ezra:'end1b',callum:'form'};
@@ -884,7 +1094,7 @@ function fixMet(){if(st.f.met)return;const O=Object.keys(S),i=O.indexOf(st.at);s
 function relsHTML(){const m=st.f.met||[];const ks=Object.keys(PEOPLE).filter(k=>m.includes(k));if(!ks.length)return '<p class="note">You haven’t met anyone yet.</p>';return `<div class="rels">${ks.map(k=>`<div class="rel"><span><b>${PEOPLE[k]}</b><br><small class="note">${PDESC[k]}</small></span><em>${relWord(st.rel[k])}</em></div>`).join('')}</div>`}
 function summary(sc){
   const done=sc.ch;
-  return `<h3>Chapter ${done} complete</h3>${statsHTML()}<h3>Your squad</h3>${relsHTML()}`+
+  return `<h3>Chapter ${done} complete</h3><h3>Your story so far</h3>${logHTML()}${statsHTML()}<h3>Your squad</h3>${relsHTML()}`+
    (sc.next?`<button class="ch primary" id="endGo">Begin ${esc(CHAP[done+1])}</button>`:
    `<h3>Chapter 4: The Threshing</h3><p class="note">Coming soon. Your progress is saved, and your choices so far will decide which dragon comes for you.</p><button class="ch" id="endTitle">Back to the title screen</button>`);
 }
@@ -931,7 +1141,7 @@ $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('bJ').onclick=()=>{
   if(st.at==='title'||mode==='create'){sheet(`<h2>Journal</h2><p class="note">Your journal fills in once your story begins.</p><button class="hb" id="sheetX">Close</button>`);return}
-  sheet(`<div class="jhead"><svg class="pf" viewBox="0 0 200 220" aria-hidden="true">${portraitG(lk())}</svg><div><h2>${esc(st.name)}’s journal</h2><p class="note">${st.f.home?`Cadet from ${esc(st.f.home)}. `:''}Fourth Wing, Tail Section, First Squad.</p></div></div><h3>Who you are becoming</h3>${statsHTML()}<p class="note">Some choices need a stat to be high enough. There’s always another way through, so a low stat never stops your story.</p><h3>Your squad</h3>${relsHTML()}<button class="hb" id="sheetX">Close</button>`)};
+  sheet(`<div class="jhead"><svg class="pf" viewBox="0 0 200 220" aria-hidden="true">${portraitG(lk())}</svg><div><h2>${esc(st.name)}’s journal</h2><p class="note">${st.f.home?`Cadet from ${esc(st.f.home)}. `:''}Fourth Wing, Tail Section, First Squad.</p></div></div><h3>Your story so far</h3>${logHTML()}<h3>Who you are becoming</h3>${statsHTML()}<p class="note">Some choices need a stat to be high enough. There’s always another way through, so a low stat never stops your story.</p><h3>Your squad</h3>${relsHTML()}<button class="hb" id="sheetX">Close</button>`)};
 $('bA').onclick=()=>{document.body.classList.toggle('big');try{localStorage.setItem(KEY+'-big',document.body.classList.contains('big')?'1':'')}catch(e){}};
 try{if(localStorage.getItem(KEY+'-big'))document.body.classList.add('big')}catch(e){}
 $('bM').onclick=()=>{
