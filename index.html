@@ -142,7 +142,7 @@ function portraitG(L){
  const back={loose:`<path fill="${h}" d="M60 86 C50 130 52 180 44 218 L156 218 C148 180 150 130 140 86Z"/>`,
   waves:`<path fill="${h}" d="M60 86 C48 112 60 132 50 156 C56 170 68 168 70 176 C80 182 90 176 100 178 C110 176 120 182 130 176 C132 168 144 170 150 156 C140 132 152 112 140 86Z"/>`,
   bob:`<path fill="${h}" d="M60 84 C54 104 56 124 62 140 C76 146 88 140 100 142 C112 140 124 146 138 140 C144 124 146 104 140 84Z"/>`,
-  braid:'',crown:'',pony:`<path fill="${h}" d="M126 52 C168 40 182 92 164 150 C160 118 152 86 124 72Z"/>`}[L.style]||'';
+  braid:'',crown:'',pony:`<path fill="${h}" d="M108 40 C138 30 150 58 148 98 C147 126 142 148 136 166 C132 140 134 112 132 86 C130 66 122 54 108 50Z"/><ellipse cx="104" cy="41" rx="13" ry="5" fill="${h}"/>`}[L.style]||'';
  const backHl=hl&&['loose','waves','bob'].includes(L.style)?`<g stroke="${hl}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6"><path d="M64 104 C60 124 60 144 56 ${L.style==='loose'?200:L.style==='waves'?160:136}"/><path d="M136 104 C140 124 140 144 144 ${L.style==='loose'?200:L.style==='waves'?160:136}"/></g>`:'';
  const det={leathers:`<path d="M84 158 L100 182 L116 158" fill="none" stroke="#0d0d0f" stroke-width="3"/><path d="M58 168 L150 220" stroke="#5a3b26" stroke-width="8"/><circle cx="104" cy="194" r="4" fill="#b8a27a"/>`,
   armor:`<path fill="#3a3f44" d="M70 170 C86 164 114 164 130 170 L134 220 L66 220Z"/><g stroke="#20242a" stroke-width="2">${[182,194,206].map(y=>`<path d="M70 ${y} H132"/>`).join('')}</g><path d="M100 170 V220" stroke="#8a2b22" stroke-width="3"/>`,
@@ -152,21 +152,22 @@ function portraitG(L){
  const sweep=['loose','waves','bob'].includes(L.style);
  const front=sweep?`<path fill="${h}" d="M60 100 C54 50 80 36 102 36 C126 36 148 52 140 100 C138 82 130 68 116 62 C104 72 84 74 72 70 C66 78 62 88 60 100Z"/>`
   :`<path fill="${h}" d="M62 92 C60 52 82 38 100 38 C118 38 140 52 138 92 C132 70 120 56 100 56 C80 56 68 70 62 92Z"/>`;
- const braid=L.style==='braid'?Array.from({length:8},(_,i)=>`<ellipse cx="${124+i*1.4}" cy="${122+i*12}" rx="${7.5-i*.3}" ry="7.5" fill="${h}" stroke="${dk(h,.7)}" stroke-width="1.2"/>`).join('')+`<rect x="128" y="210" width="10" height="5" rx="2" fill="#8a2b22"/>`:'';
+ const braid=L.style==='braid'?Array.from({length:9},(_,i)=>`<ellipse cx="${134+i*2}" cy="${104+i*12}" rx="${8-i*.3}" ry="7.5" fill="${h}" stroke="${dk(h,.7)}" stroke-width="1.2"/>`).join('')+`<rect x="145" y="206" width="10" height="5" rx="2" fill="#8a2b22"/>`:'';
  const crown=L.style==='crown'?Array.from({length:11},(_,i)=>{const a=(200+i*14)*Math.PI/180;return `<ellipse cx="${(100+42*Math.cos(a)).toFixed(1)}" cy="${(84+34*Math.sin(a)).toFixed(1)}" rx="7.5" ry="5.5" fill="${h}" stroke="${dk(h,.7)}" stroke-width="1.1" transform="rotate(${200+i*14+90} ${(100+42*Math.cos(a)).toFixed(1)} ${(84+34*Math.sin(a)).toFixed(1)})"/>`}).join(''):'';
  const frontHl=hl?`<g stroke="${hl}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7">${sweep?'<path d="M84 44 C98 40 114 42 128 52"/><path d="M70 64 C80 56 92 50 108 48"/><path d="M118 60 C126 64 132 72 136 84"/>':'<path d="M80 50 C92 44 108 44 120 50"/><path d="M70 66 C78 58 88 54 98 52"/>'}</g>`:'';
- return `${back}${backHl}<path fill="${o}" d="M24 220 C28 182 58 162 86 156 L114 156 C142 162 172 182 176 220Z"/>${det}<circle cx="150" cy="194" r="7" fill="#8a2b22"/>
+ return `${back}${backHl}<path fill="${o}" d="M24 220 C28 182 58 162 86 156 L114 156 C142 162 172 182 176 220Z"/>${det}<circle cx="${L.style==='braid'?52:150}" cy="194" r="7" fill="#8a2b22"/>${braid}
  <path fill="${s}" d="M87 120 L113 120 L113 158 C105 162 95 162 87 158Z"/><path fill="${sd}" opacity=".5" d="M87 128 C95 136 105 136 113 128 L113 134 C105 140 95 140 87 134Z"/>
  <ellipse cx="64" cy="98" rx="6" ry="10" fill="${s}"/><ellipse cx="136" cy="98" rx="6" ry="10" fill="${s}"/>
  <path fill="${s}" d="M64 90 C64 56 82 44 100 44 C118 44 136 56 136 90 C136 118 120 138 100 138 C80 138 64 118 64 90Z"/>
  ${eye(86)}${eye(114)}<g fill="none" stroke="${brow}" stroke-width="2.8" stroke-linecap="round"><path d="M76 86 Q86 80 95 84"/><path d="M105 84 Q114 80 124 86"/></g>
  <path d="M100 105 Q102 110 98 112" fill="none" stroke="${sd}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/><path d="M92 122 Q100 127 108 122" fill="none" stroke="#9a5246" stroke-width="2.4" stroke-linecap="round"/>
  <ellipse cx="80" cy="112" rx="7" ry="4" fill="#e06a5a" opacity=".14"/><ellipse cx="120" cy="112" rx="7" ry="4" fill="#e06a5a" opacity=".14"/>
- ${front}${crown}${frontHl}${braid}`;
+ ${front}${crown}${frontHl}`;
 }
 function fig(L,pose,x,y,sc){
- const s=skinOf(L),H=HAIR(L.hair),h=H.c,hl=H.hl,o=OUTC[L.outfit]||OUTC.leathers,k=(sc*(HSCALE[L.height]||1)).toFixed(3),bk=pose==='back',bal=pose==='balance';
- const legs=`<path d="${bal?'M-3 -46 L-13 0 M3 -46 L12 -2':'M-3 -46 L-4 0 M3 -46 L4 0'}" stroke="#18191c" stroke-width="6.5" stroke-linecap="round"/>`;
+ if(L.sil)L={...L,outfit:'leathers'};
+ const SIL='#0e1515',s=L.sil?SIL:skinOf(L),H=HAIR(L.hair),h=L.sil?SIL:H.c,hl=L.sil?null:H.hl,o=L.sil?SIL:(OUTC[L.outfit]||OUTC.leathers),k=(sc*(HSCALE[L.height]||1)).toFixed(3),bk=pose==='back',bal=pose==='balance';
+ const legs=`<path d="${bal?'M-3 -46 L-13 0 M3 -46 L12 -2':'M-3 -46 L-4 0 M3 -46 L4 0'}" stroke="${L.sil?SIL:'#18191c'}" stroke-width="6.5" stroke-linecap="round"/>`;
  const arms=`<path d="${bal?'M-9 -76 L-30 -82 M9 -76 L30 -86':'M-9 -76 L-13 -50 M9 -76 L13 -50'}" stroke="${o}" stroke-width="5.5" stroke-linecap="round"/>`;
  const hands=(bal?[[-31,-82],[31,-86]]:[[-13,-49],[13,-49]]).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="${s}"/>`).join('');
  const cape=L.outfit==='cloak'?`<path fill="#11171a" d="M-11 -82 L-17 -28 L17 -28 L11 -82Z"/>`:'';
@@ -174,15 +175,15 @@ function fig(L,pose,x,y,sc){
  const det=bk?'':{leathers:`<path d="M-9 -78 L8 -50" stroke="#5a3b26" stroke-width="2.5"/>`,armor:`<path fill="#3a3f44" d="M-7 -72 L7 -72 L6 -50 L-6 -50Z"/>`,jacket:`<path fill="#3a2e28" d="M-6 -82 L0 -76 L6 -82 L5 -85 L0 -80 L-5 -85Z"/>`,cloak:''}[L.outfit]||'';
  const long={loose:'M-10 -94 C-12 -82 -12 -72 -10 -64 L10 -64 C12 -72 12 -82 10 -94Z',waves:'M-10 -94 C-13 -84 -9 -80 -12 -72 L12 -72 C9 -80 13 -84 10 -94Z',bob:'M-10 -94 C-11 -88 -11 -84 -9 -82 L9 -82 C11 -84 11 -88 10 -94Z'}[L.style];
  const longP=long?`<path fill="${h}" d="${long}"/>`:'';
- const pony=L.style==='pony'?`<path fill="${h}" d="${bk?'M-3 -100 C4 -100 4 -88 2 -74 C-1 -86 -3 -92 -3 -100Z':'M4 -100 C16 -102 16 -88 12 -76 C10 -86 8 -92 2 -96Z'}"/>`:'';
- const braid=L.style==='braid'?`<path d="${bk?'M2 -86 C3 -78 3 -70 2 -62':'M6 -88 C9 -82 9 -74 8 -66'}" stroke="${h}" stroke-width="4" stroke-linecap="round" fill="none"/>`:'';
+ const pony=L.style==='pony'?`<path fill="${h}" d="${bk?'M-3 -100 C4 -100 4 -88 2 -74 C-1 -86 -3 -92 -3 -100Z':'M2 -101 C9 -100 10 -92 9 -80 C7 -86 5 -92 0 -97Z'}"/>`:'';
+ const braid=L.style==='braid'?`<path d="${bk?'M2 -86 C3 -78 3 -70 2 -62':'M8 -90 C11 -84 11 -76 10 -66'}" stroke="${h}" stroke-width="4" stroke-linecap="round" fill="none"/>`:'';
  const crown=L.style==='crown'?`<ellipse cx="0" cy="-97" rx="9.5" ry="4.5" fill="none" stroke="${dk(h,.8)}" stroke-width="3"/>`:'';
  const streak=hl?`<path d="${bk?'M-4 -99 C-6 -90 -6 -80 -5 '+(long?-70:-86):'M-5 -100 C-8 -97 -9 -94 -9.5 -91'}" stroke="${hl}" stroke-width="1.6" fill="none"/>`:'';
  const cap=`<path fill="${h}" d="M-9.6 -91 C-11 -105 11 -105 9.6 -91 C7 -97 -7 -97 -9.6 -91Z"/>`;
  const shadow=`<ellipse cx="0" cy="1" rx="15" ry="3.2" fill="#000" opacity=".28"/>`;
  const body=bk
   ?`${shadow}${legs}${torso}${arms}${hands}${cape}<rect x="-2.5" y="-87" width="5" height="8" fill="${s}"/><circle cx="0" cy="-92" r="9" fill="${h}"/>${longP}${pony}${braid}${crown}${streak}`
-  :`${shadow}${longP}${pony}${cape}${legs}${torso}${det}${arms}${hands}<rect x="-2.5" y="-87" width="5" height="8" fill="${s}"/><circle cx="0" cy="-92" r="9" fill="${s}"/>${cap}${braid}${crown}${streak}`;
+  :`${shadow}${longP}${pony}${cape}${legs}${torso}${det}${arms}${hands}${braid}<rect x="-2.5" y="-87" width="5" height="8" fill="${s}"/><circle cx="0" cy="-92" r="9" fill="${s}"/>${cap}${crown}${streak}`;
  return `<g transform="translate(${x} ${y}) scale(${k})">${body}</g>`;
 }
 const ART={
@@ -820,7 +821,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catc
 const save=()=>{if(st.at!=='title')store.set({...st,hist:st.hist.slice(-25)})};
 let curArt='';
 
-function setArt(k){const L=lk(),key=k+JSON.stringify(L);if(key!==curArt){curArt=key;$('art').innerHTML=ART[k](L)}}
+function setArt(k,sil){const L=sil?{...lk(),style:'bob',sil:true}:lk(),key=k+JSON.stringify(L);if(key!==curArt){curArt=key;$('art').innerHTML=ART[k](L)}}
 function chips(){return st.last.length?st.last.map(x=>`<span>${esc(x)}</span>`).join(''):''}
 
 let mode='';
@@ -913,7 +914,7 @@ function creator(){
 }
 function title(){
   mode='';
-  setArt('tower');
+  setArt('tower',true);
   $('chap').textContent='';$('echo').innerHTML='';$('hch').textContent='A first year in the Riders Quadrant';
   const sv=store.get();
   const can=sv&&sv.at&&sv.at!=='title'&&S[sv.at];
